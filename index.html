@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seção de Compras — IGc/USP · Painel de Demandas</title>
+<title>Seção de Compras — IGc/USP · Portal de Demandas</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
@@ -17,39 +17,40 @@ header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;flex-wra
 header h1{font-size:17px;font-weight:bold;letter-spacing:.3px}
 header h1 small{display:block;font-size:11px;font-weight:normal;color:#B7CCE7;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
 .hdr-note{font-size:11.5px;color:#B7CCE7;text-align:right;max-width:340px;line-height:1.45}
-main{max-width:1240px;margin:0 auto;padding:18px 22px 60px}
-.meta-line{display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:14px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:bold}
-.chip .dot{width:9px;height:9px;border-radius:50%}
-.chip.ok{background:#E4F0E7;color:var(--green)} .chip.ok .dot{background:var(--green)}
-.chip.warn{background:#F7EFD8;color:#8A6D0B} .chip.warn .dot{background:var(--gold)}
-.chip.bad{background:#F6E2E5;color:var(--red)} .chip.bad .dot{background:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.card .k{font-size:26px;font-weight:bold;color:var(--navy);line-height:1.1}
+nav.abas{background:#fff;border-bottom:1px solid var(--line);padding:0 22px;display:flex;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:20}
+nav.abas button{font-family:inherit;font-size:13px;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;padding:12px 14px 9px;cursor:pointer;white-space:nowrap}
+nav.abas button:hover{color:var(--navy)}
+nav.abas button[aria-selected=true]{color:var(--navy);font-weight:bold;border-bottom-color:var(--gold)}
+nav.abas button:focus-visible,a:focus-visible,.card:focus-visible,tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+main{max-width:1240px;margin:0 auto;padding:16px 22px 50px}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:14px}
+.meta-line a{color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-align:left;font-family:inherit;color:inherit}
+button.card{cursor:pointer}
+button.card:hover{border-color:var(--mid);background:#FBFCFE}
+.card .k{font-size:25px;font-weight:bold;color:var(--navy);line-height:1.1}
 .card .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px}
-.card.alerta .k{color:var(--red)}
-.card.atencao .k{color:#8A6D0B}
-.regua{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px}
-.regua h3{font-size:12px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
-.regua-bar{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-.regua-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:bold;min-width:0;overflow:hidden;white-space:nowrap}
-.regua-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
-.regua-leg span{display:inline-flex;align-items:center;gap:5px}
-.regua-leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.card .s{font-size:12px;color:var(--ink);margin-top:5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.hdr-note{text-align:left}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px}
+.grid2 .panel{margin-bottom:0}
 .panel h3{font-size:12.5px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;border-bottom:2px solid var(--light);padding-bottom:6px}
 .panel .chart-wrap{position:relative;height:230px}
+.panel .leg{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
-select,input[type=text]{font-family:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+select,input[type=text]{font-family:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);max-width:100%}
 select:focus-visible,input:focus-visible{outline:2px solid var(--blue)}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:12.5px}
 th{background:var(--light);color:var(--navy);text-align:left;padding:8px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0}
 td{padding:7px 8px;border-bottom:1px solid #EDF1F6;vertical-align:top}
-tr:hover td{background:#F4F8FD}
-.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.clic{cursor:pointer}
+tr.clic:hover td{background:#F4F8FD}
+td a,.lk{color:var(--blue);font-weight:bold;text-decoration:none}
+td a:hover,.lk:hover{text-decoration:underline}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold;white-space:nowrap}
 .tag.urgente{background:var(--red);color:#fff}
 .tag.prioritario{background:var(--gold);color:#fff}
 .tag.normal{background:var(--light);color:var(--navy)}
@@ -57,49 +58,103 @@ tr:hover td{background:#F4F8FD}
 .tag.fila{background:#EDF1F6;color:var(--muted)}
 .idade-num{font-weight:bold}
 .idade-num.v{color:var(--red)} .idade-num.a{color:#8A6D0B}
-.tbl-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.tbl-wrap{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.aviso{background:#FBF7EA;border:1px solid #E4D8A8;color:#6B5808;padding:10px 14px;border-radius:6px;font-size:12.5px;line-height:1.5;margin-bottom:14px}
 .erro{padding:60px 20px;text-align:center;color:var(--red)}
 footer{max-width:1240px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:11px;line-height:1.6}
+/* detalhe */
+#ov{display:none;position:fixed;inset:0;background:rgba(27,36,48,.55);z-index:50;align-items:flex-start;justify-content:center;padding:26px 14px;overflow:auto}
+#ov.on{display:flex}
+#dlg{background:#fff;border-radius:8px;max-width:920px;width:100%;border:1px solid var(--line);box-shadow:0 12px 40px rgba(27,36,48,.25)}
+#dlgTop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:16px 18px 12px;border-bottom:2px solid var(--light)}
+#dlgTop h2{font-size:17px;color:var(--navy);line-height:1.3}
+#dlgTop .sub{font-size:12px;color:var(--muted);margin-top:4px}
+#dlgBtns{display:flex;gap:6px;flex-shrink:0}
+#dlgBtns button{font-family:inherit;font-size:12.5px;padding:6px 11px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+#dlgBtns button:hover{background:var(--light)}
+#dlgBody{padding:14px 18px 20px}
+#dlgBody h4{font-size:12px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px;border-bottom:1px solid var(--light);padding-bottom:5px}
+#dlgBody h4:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+.kv div b{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:normal;margin-bottom:2px}
+.kv div span{font-size:13.5px;line-height:1.4}
+.kv .larga{grid-column:1/-1}
+.tl{list-style:none;border-left:2px solid var(--light);margin-left:5px;padding-left:14px}
+.tl li{position:relative;padding:3px 0 7px;font-size:13px;line-height:1.4}
+.tl li::before{content:"";position:absolute;left:-20px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--mid);border:2px solid #fff}
+.tl li.m::before{background:var(--navy)}
+.tl li.ok::before{background:var(--green)}
+.tl time{color:var(--muted);font-size:12px;margin-right:6px;white-space:nowrap}
+.sub-bloco{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:12px 14px;margin-bottom:10px;background:#FBFCFE}
+.sub-bloco .tit{font-weight:bold;color:var(--navy);margin-bottom:8px;font-size:13.5px}
+#dlgBody a{color:var(--blue);font-weight:bold;text-decoration:none}
+#dlgBody a:hover{text-decoration:underline}
+.mini{font-size:12px;color:var(--muted);line-height:1.5}
+.mini-t td,.mini-t th{font-size:12px;padding:5px 7px}
+.mini-t th{position:static}
+.barra{height:8px;background:#EDF1F6;border-radius:4px;overflow:hidden;min-width:70px}
+.barra i{display:block;height:100%;background:var(--green)}
+dl.def dt{font-weight:bold;color:var(--navy);margin-top:12px;font-size:13px}
+dl.def dd{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink)}
+.texto p{font-size:13px;line-height:1.6;margin-bottom:8px}
+.sec{display:none} .sec.on{display:block}
+@media print{nav.abas,#ov,.filtros{display:none!important}.tbl-wrap{max-height:none;overflow:visible}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Seção de Compras — Painel de Demandas<small>SCMAT-44 · Instituto de Geociências / USP</small></h1>
+  <h1>Seção de Compras — Portal de Demandas<small>SCMAT-44 · Instituto de Geociências / USP</small></h1>
   <div class="hdr-note">Painel informativo, somente leitura.<br>Edição: José Eduardo da Silva (Chefe da Seção de Materiais).<br>Solicitações de alteração ou correção: <b>comprasigc@usp.br</b></div>
 </header>
+<nav class="abas" role="tablist" aria-label="Seções do portal" id="abas" style="display:none">
+  <button role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+  <button role="tab" data-aba="demandas" aria-selected="false">Demandas</button>
+  <button role="tab" data-aba="compras" aria-selected="false" data-v2>Compras e contratações</button>
+  <button role="tab" data-aba="pca" aria-selected="false" data-v2>PCA</button>
+  <button role="tab" data-aba="historico" aria-selected="false" data-v2>Histórico</button>
+  <button role="tab" data-aba="ler" aria-selected="false">Como ler este painel</button>
+</nav>
 <main>
   <div class="meta-line">
     <span id="metaImport">Carregando dados…</span>
     <span id="metaCom"></span>
   </div>
 
-  <div id="dash" style="display:none">
+  <!-- ===================== VISÃO GERAL ===================== -->
+  <section class="sec on" id="sec-geral" style="display:none">
     <div class="cards" id="cards"></div>
-
     <div class="grid2">
-      <div class="panel"><h3>Entregues × não entregues (demandas de compra)</h3><div class="chart-wrap"><canvas id="chFluxo"></canvas></div></div>
-      <div class="panel"><h3>Carga por funcionário (demandas em mãos)</h3><div class="chart-wrap"><canvas id="chCarga"></canvas></div></div>
+      <div class="panel"><h3>Demandas de compra por situação</h3><div class="chart-wrap"><canvas id="chSit"></canvas></div><div class="leg">Clique numa barra para ver as demandas dessa situação.</div></div>
+      <div class="panel"><h3>Entregues × não entregues (demandas de compra)</h3><div class="chart-wrap"><canvas id="chFluxo"></canvas></div><div class="leg">Entregue é a demanda cuja compra foi efetivamente realizada.</div></div>
     </div>
     <div class="grid2">
       <div class="panel"><h3>Demandas de Compra encaminhadas por mês</h3><div class="chart-wrap"><canvas id="chMes"></canvas></div></div>
-      <div class="panel"><h3>Compras por modalidade</h3><div class="chart-wrap"><canvas id="chModal"></canvas></div></div>
+      <div class="panel"><h3>Carga por funcionário (demandas em mãos)</h3><div class="chart-wrap"><canvas id="chCarga"></canvas></div></div>
     </div>
+    <div class="grid2">
+      <div class="panel"><h3>Compras por modalidade</h3><div class="chart-wrap"><canvas id="chModal"></canvas></div></div>
+      <div class="panel" id="pnArea"><h3>Demandas de compra por área requisitante</h3><div class="chart-wrap"><canvas id="chArea"></canvas></div><div class="leg">As dez áreas com mais demandas. Clique numa barra para ver as demandas da área.</div></div>
+    </div>
+  </section>
 
+  <!-- ===================== DEMANDAS ===================== -->
+  <section class="sec" id="sec-demandas">
     <div class="panel">
       <h3>Demandas — acompanhamento</h3>
       <div class="filtros">
-        <input type="text" id="fBusca" placeholder="Buscar por finalidade, requisitante ou nº da demanda…" style="min-width:230px">
-        <select id="fTipo"><option value="Compra">Tipo: Compra</option><option>Adiantamento</option><option>Adesão</option><option>AdesãoRP</option><option>Aditamento</option><option value="__todos">Todos os tipos</option></select>
-        <select id="fSit"><option value="__todas">Todas as situações</option><option value="Para compras">Para compras</option><option>Em elaboração</option><option>Em análise</option><option>Analisada</option><option>Concluída</option></select>
-        <select id="fPrio"><option value="">Prioridade: todas</option><option value="urgente">Urgente</option><option value="prioritario">Prioritário</option><option value="normal">Normal</option></select>
-        <select id="fResp"><option value="">Responsável: todos</option><option value="__sem">— Na fila (sem responsável)</option><option value="__maos">Em mãos (todos)</option></select>
+        <input type="text" id="fBusca" placeholder="Buscar por finalidade, requisitante, item, nº da demanda ou do processo…" style="min-width:300px" aria-label="Buscar demandas">
+        <select id="fTipo" aria-label="Tipo"><option value="Compra">Tipo: Compra</option><option>Adiantamento</option><option>Adesão</option><option>AdesãoRP</option><option>Aditamento</option><option value="__todos">Todos os tipos</option></select>
+        <select id="fSit" aria-label="Situação"><option value="__todas">Todas as situações</option><option value="Para compras">Para compras</option><option>Em elaboração</option><option>Em análise</option><option>Analisada</option><option>Concluída</option></select>
+        <select id="fPrio" aria-label="Prioridade"><option value="">Prioridade: todas</option><option value="urgente">Urgente</option><option value="prioritario">Prioritário</option><option value="normal">Normal</option></select>
+        <select id="fResp" aria-label="Responsável"><option value="">Responsável: todos</option><option value="__sem">— Na fila (sem responsável)</option><option value="__maos">Em mãos (todos)</option></select>
+        <select id="fArea" aria-label="Área requisitante" style="display:none"><option value="">Área: todas</option></select>
         <span id="fCount" style="color:var(--muted);font-size:12px"></span>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead><tr>
-            <th style="width:90px">Demanda</th><th style="width:82px">Tipo</th><th style="width:104px;display:none" id="thSit">Situação</th><th>Finalidade</th>
+            <th style="width:92px">Demanda</th><th style="width:82px">Tipo</th><th style="width:104px;display:none" id="thSit">Situação</th><th>Finalidade</th>
             <th style="width:120px">Requisitante</th>
             <th style="width:78px">1º Envio</th><th style="width:78px">Último Envio</th><th style="width:56px">Dias</th>
             <th style="width:96px" id="thPrio">Prioridade</th><th style="width:100px" id="thResp">Responsável</th><th style="width:86px" id="thDesde">Em mãos desde</th><th style="width:104px" id="thMod">Modalidade</th><th style="width:92px" id="thNum">Nº processo</th><th style="width:100px" id="thStat">Status final</th>
@@ -107,21 +162,139 @@ footer{max-width:1240px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <div class="leg" id="legDem" style="font-size:11.5px;color:var(--muted);margin-top:8px"></div>
     </div>
-  </div>
+  </section>
 
-  <div style="margin-top:16px;background:#fff;border:1px solid #D4DDE8;border-left:5px solid #1F3864;border-radius:6px;padding:14px 16px">
-    <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#1F3864;margin-bottom:6px">Contatos da Seção de Compras</div>
-    <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1B2430;line-height:1.8">
+  <!-- ===================== COMPRAS ===================== -->
+  <section class="sec" id="sec-compras">
+    <div class="cards" id="cardsCompras"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Documentos de compra por situação</h3><div class="chart-wrap"><canvas id="chDocSit"></canvas></div></div>
+      <div class="panel"><h3>Valor empenhado por modalidade</h3><div class="chart-wrap"><canvas id="chDocMod"></canvas></div><div class="leg">Soma do valor efetivado dos documentos de compra empenhados.</div></div>
+    </div>
+    <div class="panel">
+      <h3>Documentos de compra</h3>
+      <div class="filtros">
+        <input type="text" id="cBusca" placeholder="Buscar por objeto, nº da compra, processo ou fornecedor…" style="min-width:280px" aria-label="Buscar compras">
+        <select id="cMod" aria-label="Modalidade"><option value="">Modalidade: todas</option></select>
+        <select id="cSit" aria-label="Situação"><option value="">Situação: todas</option></select>
+        <span id="cCount" style="color:var(--muted);font-size:12px"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:96px">Compra</th><th>Objeto</th><th style="width:150px">Modalidade</th><th style="width:150px">Processo</th><th style="width:130px">Situação</th><th class="num" style="width:120px">Valor efetivado</th><th class="num" style="width:76px">Demandas</th><th style="width:92px">Últ. movim.</th></tr></thead>
+          <tbody id="tbCompras"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Contratações divulgadas no PNCP</h3>
+      <div class="filtros">
+        <input type="text" id="nBusca" placeholder="Buscar por objeto, nº da contratação ou processo…" style="min-width:280px" aria-label="Buscar contratações">
+        <select id="nAno" aria-label="Ano"><option value="">Ano: todos</option></select>
+        <select id="nMod" aria-label="Modalidade"><option value="">Modalidade: todas</option></select>
+        <span id="nCount" style="color:var(--muted);font-size:12px"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:210px">Contratação</th><th>Objeto</th><th style="width:120px">Situação</th><th class="num" style="width:120px">Valor estimado</th><th class="num" style="width:120px">Valor homologado</th><th style="width:92px">Publicação</th></tr></thead>
+          <tbody id="tbPncp"></tbody>
+        </table>
+      </div>
+      <div class="leg">Dados do Portal Nacional de Contratações Públicas (UASG 102135). O ano é o do número da contratação no Compras.gov.br.</div>
+    </div>
+  </section>
+
+  <!-- ===================== PCA ===================== -->
+  <section class="sec" id="sec-pca">
+    <div class="filtros" style="margin-top:0">
+      <select id="pAno" aria-label="Ano do PCA"></select>
+      <input type="text" id="pBusca" placeholder="Buscar por nome ou ID da contratação…" style="min-width:260px" aria-label="Buscar no PCA">
+      <label style="font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="pSoDem"> só linhas com demanda vinculada</label>
+      <span id="pCount" style="color:var(--muted);font-size:12px"></span>
+    </div>
+    <div class="aviso" id="pAviso" style="display:none"></div>
+    <div class="cards" id="cardsPca"></div>
+    <div class="panel"><h3 id="pChTit">Maiores previsões do PCA</h3><div class="chart-wrap" style="height:300px"><canvas id="chPca"></canvas></div></div>
+    <div class="panel">
+      <h3>Plano de Contratações Anual — previsto × realizado</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:120px">ID</th><th>Nome</th><th class="num" style="width:118px">Total previsto</th><th class="num" style="width:118px">Em demanda</th><th class="num" style="width:118px">Em compra</th><th class="num" style="width:118px">Empenhado</th><th class="num" style="width:118px">Saldo</th><th class="num" style="width:76px">Demandas</th></tr></thead>
+          <tbody id="tbPca"></tbody>
+        </table>
+      </div>
+      <div class="leg">Colunas transcritas da tela do PCA no Sistema Administrativo da USP: "Em demanda" e "Em compra" são os valores previstos; "Empenhado" é o empenho efetivo. Clique numa linha para ver as demandas vinculadas.</div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTÓRICO ===================== -->
+  <section class="sec" id="sec-historico">
+    <div class="grid2">
+      <div class="panel"><h3>Demandas por situação ao longo do tempo</h3><div class="chart-wrap" style="height:260px"><canvas id="chHistSit"></canvas></div><div class="leg">Todas as demandas cadastradas no ano, de todos os tipos, pela situação no Sistema Administrativo em cada leitura.</div></div>
+      <div class="panel"><h3>Compras empenhadas ao longo do tempo</h3><div class="chart-wrap" style="height:260px"><canvas id="chHistEmp"></canvas></div><div class="leg">Quantidade de documentos de compra empenhados e soma do valor efetivado, nas leituras em que o dado foi registrado.</div></div>
+    </div>
+    <div class="panel">
+      <h3>Mudanças registradas</h3>
+      <div class="filtros">
+        <select id="hPer" aria-label="Período"><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option><option value="90">Últimos 90 dias</option><option value="0">Todo o histórico</option></select>
+        <select id="hCampo" aria-label="Tipo de mudança"><option value="">Mudança: todas</option></select>
+        <input type="text" id="hBusca" placeholder="Buscar por nº da demanda ou valor…" style="min-width:230px" aria-label="Buscar no histórico">
+        <span id="hCount" style="color:var(--muted);font-size:12px"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px">Leitura</th><th style="width:110px">Demanda</th><th style="width:170px">O que mudou</th><th>De</th><th>Para</th></tr></thead>
+          <tbody id="tbHist"></tbody>
+        </table>
+      </div>
+      <div class="leg">A data é a da leitura em que a mudança foi notada, não a do fato; a mudança ocorreu entre a leitura anterior e essa data. De 24/07 a 27/11/2026 o histórico foi reconstituído das versões publicadas deste painel.</div>
+    </div>
+  </section>
+
+  <!-- ===================== COMO LER ===================== -->
+  <section class="sec" id="sec-ler">
+    <div class="panel texto">
+      <h3>O que é este painel</h3>
+      <p>O portal mostra a situação das demandas de compra do Instituto de Geociências: o que entrou, em que etapa está, com quem está e o que já foi contratado. Os dados são lidos uma vez por dia do Sistema Administrativo da USP, do Compras.gov.br e do Portal Nacional de Contratações Públicas (PNCP) e publicados pela Seção de Compras. O painel é informativo e não substitui os registros oficiais desses sistemas nem o processo no SEI.</p>
+      <p id="lerDatas"></p>
+    </div>
+    <div class="panel">
+      <h3>O que significa cada número</h3>
+      <dl class="def" id="lerDef"></dl>
+    </div>
+    <div class="panel" id="pnFontes">
+      <h3>De onde vêm os dados</h3>
+      <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th style="width:230px">Fonte</th><th>O que foi lido</th><th style="width:300px">Quando</th><th class="num" style="width:80px">Linhas</th></tr></thead><tbody id="tbFontes"></tbody></table></div>
+    </div>
+    <div class="panel texto">
+      <h3>O que não é publicado</h3>
+      <p>Por proteção de dados pessoais e do sigilo das propostas, ficam fora do portal: o número USP dos requisitantes e de outras pessoas, o texto complementar que o requisitante escreve em cada item, as observações internas da Seção, os valores estimados de itens e de compras que ainda não foram divulgadas no PNCP e as contratações ainda em preparação no Compras.gov.br. O requisitante aparece apenas com os dois primeiros nomes.</p>
+    </div>
+  </section>
+
+  <div style="margin-top:4px;background:#fff;border:1px solid #D4DDE8;border-left:5px solid #1F3864;border-radius:6px;padding:14px 16px">
+    <div style="font-size:14px;font-weight:bold;color:#1F3864;margin-bottom:6px">Contatos da Seção de Compras</div>
+    <div style="font-size:13px;color:#1B2430;line-height:1.8">
       José Eduardo (chefia): (11) 3091-3951 &nbsp;·&nbsp; Brenno: (11) 3091-4232 &nbsp;·&nbsp; Joelma: (11) 3091-4078 &nbsp;·&nbsp; Thiago: (11) 3091-3963 &nbsp;·&nbsp; Israel: (11) 3091-4203
       <br><span style="color:#5B6B7E;font-size:12px">E-mail: comprasigc@usp.br</span>
     </div>
   </div>
 
-
   <div class="erro" id="erro" style="display:none"><b>Não foi possível carregar dados.json.</b><br>Verifique se o arquivo está na mesma pasta do painel no repositório.</div>
 </main>
-<footer>Ordenação da tabela: urgentes primeiro, depois prioritárias e, dentro de cada grupo, da demanda mais recente para a mais antiga. Faixas de alerta: acima de 30 dias em atenção, acima de 90 dias em crítico. "Na fila" significa demanda autorizada aguardando distribuição; "em mãos" significa demanda designada a um funcionário, que a conduz do início ao empenho. Dados extraídos do Sistema Administrativo USP e publicados pela Seção de Compras; este painel não substitui os registros oficiais.</footer>
+<footer>Ordenação da tabela de demandas: urgentes primeiro, depois prioritárias e, dentro de cada grupo, da demanda mais recente para a mais antiga. Faixas de alerta na coluna Dias: acima de 30 dias em atenção, acima de 90 dias em crítico. "Na fila" significa demanda autorizada aguardando distribuição; "em mãos" significa demanda designada a um funcionário, que a conduz do início ao empenho. Dados extraídos do Sistema Administrativo USP, do Compras.gov.br e do PNCP e publicados pela Seção de Compras; este painel não substitui os registros oficiais.</footer>
+
+<div id="ov" aria-hidden="true">
+  <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTit">
+    <div id="dlgTop">
+      <div><h2 id="dlgTit"></h2><div class="sub" id="dlgSub"></div></div>
+      <div id="dlgBtns"><button type="button" id="dlgLink" title="Copiar o endereço desta página de detalhe">Copiar link</button><button type="button" id="dlgFechar">Fechar ✕</button></div>
+    </div>
+    <div id="dlgBody"></div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -130,123 +303,185 @@ const FUNC = ["Eduardo","Brenno","Joelma","Israel","Thiago"];
 const PRIO_ORD = {urgente:0, prioritario:1, normal:2};
 const PRIO_LBL = {urgente:"Urgente", prioritario:"Prioritário", normal:"Normal"};
 const CORES = {navy:"#1F3864", blue:"#2E5FA3", mid:"#6E93C8", gold:"#C9A227", red:"#B23A48", green:"#3E7C4F", grey:"#9AA5B1"};
+const SIT_COR = {"Para compras":"#1F3864","Em elaboração":"#9AA5B1","Concluída":"#3E7C4F","Analisada":"#2E5FA3","Em análise":"#C9A227","Cancelada":"#B23A48"};
+const SIT_ORD = ["Em elaboração","Para compras","Em análise","Analisada","Concluída"];
+const DOC_COR = {"Empenhado":"#3E7C4F","Para Inspeção Final":"#3E7C4F","Em Compras":"#C9A227","Para Contabilidade (Reserva)":"#2E5FA3","Esboço de Compra":"#9AA5B1","Anulado":"#B23A48","Fracassado":"#B23A48"};
+const EMPENHADO = s => s === "Empenhado" || s === "Para Inspeção Final";
+const STAT_COR = {"Homologado":"#3E7C4F","Encerrado":"#1F3864","Anulado":"#B23A48","Suspenso":"#C9A227"};
 const $ = id => document.getElementById(id);
-let DADOS = null, charts = {};
+let DADOS = null, V2 = false, VIVAS = [], IDX = {}, charts = {};
 
+/* ---------- utilidades ---------- */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pd(v){ // datas: "AAAA-MM-DD" e meia-noite UTC (formato antigo) valem como dia do calendário, sem recuar com o fuso
+  if(!v) return null;
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  const d = new Date(v); return isNaN(d) ? null : d;
+}
 function fmtD(d){ return d ? String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear() : "—"; }
+const fd = v => fmtD(pd(v));
+const quando = v => new Date(v).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
 function dias(d){ return d ? Math.floor((new Date() - d)/86400000) : null; }
-function norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function norm(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); }
+const brl = v => "R$ " + (Number(v)||0).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2});
+const int = v => (Number(v)||0).toLocaleString("pt-BR");
+function brlCurto(v){ v = Number(v)||0; if(Math.abs(v) >= 1e6) return "R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi"; if(Math.abs(v) >= 1e3) return "R$ "+(v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil"; return "R$ "+v.toLocaleString("pt-BR",{maximumFractionDigits:0}); }
+const tag = (txt, cor) => '<span class="tag" style="background:'+(cor||"#9AA5B1")+';color:#fff">'+esc(txt)+'</span>';
+const area = c => { const p = String(c||"").split("\\").filter(Boolean); return p.length ? p[p.length-1] : ""; };
+function modCurta(m){ m = String(m||""); if(/registro de pre/i.test(m) && /ata/i.test(m)) return "Compra por ata de registro de preços"; return m.split(" - ")[0].trim() || "—"; }
+const lkD = num => IDX.dem[num] ? '<a href="#d='+esc(num)+'">'+esc(num)+'</a>' : '<span title="Demanda não listada neste painel">'+esc(num)+'</span>';
+const lkC = id => IDX.doc[id] ? '<a href="#c='+esc(id)+'">'+esc(id)+'</a>' : esc(id);
+const lkN = c => IDX.pncp[c] ? '<a href="#n='+encodeURIComponent(c)+'">'+esc(c)+'</a>' : esc(c);
+const lkP = id => IDX.pca[id] ? '<a href="#p='+esc(id)+'">'+esc(id)+'</a>' : esc(id);
+function urlPncp(ctrl){ const m = String(ctrl||"").match(/^(\d{14})-\d+-0*(\d+)\/(\d{4})$/); return m ? "https://pncp.gov.br/app/editais/"+m[1]+"/"+m[3]+"/"+m[2] : ""; }
+const urlOk = u => /^https:\/\//.test(String(u||""));
+function novoChart(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id] = new Chart($(id), cfg); return charts[id]; }
+function opcoes(sel, valores, manter){ while(sel.options.length > manter) sel.remove(manter); valores.forEach(v => { const o = document.createElement("option"); o.textContent = v; o.value = v; sel.appendChild(o); }); }
 
-function rowsVivas(){
+/* ---------- regras de exibição (as mesmas do painel anterior) ---------- */
+function calcVivas(){
   const hasPlan = DADOS.demandas.some(r => typeof r.naPlanilha !== "undefined");
   return DADOS.demandas.map(r => {
-    const enc = r.encam ? new Date(r.encam) : null;
-    const env1 = r.envio1 ? new Date(r.envio1) : null;
-    const ref = enc || env1;
-    return {...r, encamD: enc, envio1D: env1, naPlanilha: !!r.naPlanilha, cadD: r.cadastro?new Date(r.cadastro):null,
+    const enc = pd(r.encam), env1 = pd(r.envio1), ref = enc || env1;
+    return {...r, encamD: enc, envio1D: env1, naPlanilha: !!r.naPlanilha, cadD: pd(r.cadastro),
             prio: r.prioridade||"normal", resp: r.responsavel||"", fim: r.finalizada||null,
             mod: r.modalidade||"", num: r.numeroProcesso||"", stat: r.statusFinal||"",
-            idade: ref ? dias(ref) : null};
+            area: area(r.centro), docs: r.docs||[], idade: ref ? dias(ref) : null};
   }).filter(r => {
     if(r.situacao === "Cancelada") return false;
-    if(!hasPlan) return !(r.situacao === "Em elaboração" && !r.encamD); // sem a Planilha no dados.json, mantém a regra anterior
+    if(!hasPlan) return !(r.situacao === "Em elaboração" && !r.encamD); // sem o controle da Seção no dados.json, mantém a regra anterior
     if(!r.envio1D && !r.encamD) return false;          // nem 1º envio, nem último envio
-    if(r.encamD && !r.naPlanilha) return false;        // no sistema, mas ausente da Planilha da Seção
+    if(r.encamD && !r.naPlanilha) return false;        // no sistema, mas ausente do controle da Seção
     return true;
   });
 }
 function medidas(){
-  const rows = rowsVivas();
+  const rows = VIVAS;
   const fila = rows.filter(r => r.situacao === "Para compras" && r.tipo === "Compra" && !r.fim);
   const emMaosArr = rows.filter(r => r.tipo === "Compra" && r.resp && !r.fim && r.situacao !== "Cancelada");
   const filaSemArr = fila.filter(r => !r.resp);
   return {rows, fila, total: rows.length,
+    compra: rows.filter(r=>r.tipo==="Compra"),
     totalCompra: rows.filter(r=>r.tipo==="Compra").length,
     filaSem: filaSemArr.length, emMaos: emMaosArr.length,
     analisadas: rows.filter(r=>r.situacao==="Analisada").length,
     concluidas: rows.filter(r=>r.situacao==="Concluída").length,
     entreguesN: rows.filter(r=>r.tipo==="Compra" && r.fim).length,
     naoEntreguesN: rows.filter(r=>r.tipo==="Compra" && !r.fim).length,
-    filaSemArr, emMaosArr,
-    urgentesSem: filaSemArr.filter(r=>r.prio==="urgente").length,
-    m90: fila.filter(r=>r.idade!==null && r.idade>90).length,
-    m30sem: filaSemArr.filter(r=>r.idade!==null && r.idade>30).length};
+    filaSemArr, emMaosArr};
 }
+function indexar(){
+  IDX = {dem:{}, todas:{}, doc:{}, pncp:{}, pncpProc:{}, pca:{}, demPca:{}, notifDoc:{}, hist:{}, itensTxt:{}};
+  DADOS.demandas.forEach(r => { if(r.demanda) IDX.todas[r.demanda] = r; if(r.pca && r.situacao !== "Cancelada"){ (IDX.demPca[r.pca] = IDX.demPca[r.pca] || []).push(r.demanda); } });
+  VIVAS.forEach(r => { if(r.demanda) IDX.dem[r.demanda] = r; });
+  (DADOS.docs||[]).forEach(d => { IDX.doc[d.compra] = d; });
+  (DADOS.pncp||[]).forEach(p => { IDX.pncp[p.c] = p; if(p.processo) (IDX.pncpProc[p.processo] = IDX.pncpProc[p.processo] || []).push(p); });
+  (DADOS.pca||[]).forEach(p => { IDX.pca[p.id] = p; });
+  (DADOS.notificacoes||[]).forEach(n => { (IDX.notifDoc[n.compra] = IDX.notifDoc[n.compra] || []).push(n); });
+  (DADOS.historico||[]).forEach(h => { (IDX.hist[h[2]] = IDX.hist[h[2]] || []).push(h); });
+  const it = DADOS.itens||{}; Object.keys(it).forEach(k => { IDX.itensTxt[k] = norm(it[k].map(x => x[1]).join(" | ")); });
+}
+function pncpDoDoc(d){ const l = (d.processo && IDX.pncpProc[d.processo]) ? IDX.pncpProc[d.processo].slice() : []; (d.vinc||[]).forEach(c => { if(IDX.pncp[c] && !l.includes(IDX.pncp[c])) l.push(IDX.pncp[c]); }); return l; }
 
-function render(){
-  $("dash").style.display="block";
+/* ---------- abas ---------- */
+function irPara(aba){
+  document.querySelectorAll("nav.abas button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba ? "true" : "false"));
+  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === "sec-"+aba));
+  const f = {geral:desenhaGeral, demandas:desenhaTabela, compras:desenhaCompras, pca:desenhaPca, historico:desenhaHistorico, ler:desenhaLer}[aba];
+  if(f) f();
+  window.scrollTo(0, 0);
+}
+$("abas").addEventListener("click", ev => { const b = ev.target.closest("button[data-aba]"); if(b) irPara(b.dataset.aba); });
+function filtrarDemandas(f){ $("fBusca").value = f.busca||""; $("fTipo").value = f.tipo||"Compra"; $("fSit").value = f.sit||"__todas"; $("fPrio").value = ""; $("fResp").value = f.resp||""; $("fArea").value = f.area||""; irPara("demandas"); }
+
+/* ---------- visão geral ---------- */
+function cardHTML(c){ const el = c.ir ? "button" : "div"; return '<'+el+' class="card"'+(c.ir?' type="button" data-ir="'+c.ir+'"':'')+' title="'+esc(c.def||"")+'"><div class="k">'+c.k+'</div><div class="l">'+esc(c.l)+'</div>'+(c.s?'<div class="s">'+esc(c.s)+'</div>':'')+'</'+el+'>'; }
+function desenhaGeral(){
   const m = medidas();
-  $("metaImport").textContent = "Atualizado em " + new Date(DADOS.atualizadoEm).toLocaleString("pt-BR") + " · " + m.total + " demandas na base";
-  if(DADOS.compras) $("metaCom").textContent = "Compras: " + DADOS.compras.empenhadas + " empenhadas/inspeção (R$ " + DADOS.compras.valorEfetivado.toLocaleString("pt-BR",{minimumFractionDigits:2}) + ") · " + DADOS.compras.emAndamento + " em andamento";
-
-  $("cards").innerHTML = [
-    ['Analisadas (compras)', m.analisadas, ''],
-    ['Concluídas (adiantamentos)', m.concluidas, ''],
-    ['Total de demandas de compra', m.totalCompra, '']
-  ].map(c=>'<div class="card '+c[2]+'"><div class="k">'+c[1]+'</div><div class="l">'+c[0]+'</div></div>').join("");
+  const cs = DADOS.compras, nt = (DADOS.notificacoes||[]).filter(n => n.sit !== "Cancelado");
+  const cards = [
+    {k:int(m.totalCompra), l:"Demandas de compra", s:int(m.entreguesN)+" entregues · "+int(m.naoEntreguesN)+" em aberto", ir:"demandas", def:"Demandas do tipo Compra listadas no painel."},
+    {k:int(m.analisadas), l:"Demandas analisadas", ir:"demandas", def:"Demandas listadas na situação Analisada."},
+    {k:int(m.concluidas), l:"Demandas concluídas", ir:"demandas", def:"Demandas listadas na situação Concluída."}];
+  if(cs) cards.push({k:int(cs.empenhadas), l:"Compras empenhadas", s:brl(cs.valorEfetivado), ir:V2?"compras":"", def:"Documentos de compra empenhados e soma do valor efetivado."});
+  if(V2){
+    cards.push({k:int(nt.length), l:"Notificações de fornecimento", s:brl(nt.reduce((a,n)=>a+n.valor,0)), ir:"compras", def:"Notificações de fornecimento emitidas e não canceladas, com a soma dos valores."});
+    cards.push({k:int(DADOS.pncp.length), l:"Contratações no PNCP", ir:"compras", def:"Contratações da UASG 102135 divulgadas no Portal Nacional de Contratações Públicas."});
+  }
+  $("cards").innerHTML = cards.map(cardHTML).join("");
 
   Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
   Chart.defaults.font.size = 11;
-  Object.values(charts).forEach(c=>c.destroy()); charts={};
 
-  charts.f = new Chart($("chFluxo"), {type:"doughnut",
-    data:{labels:["Entregues","Não entregues"],
-      datasets:[{data:[m.entreguesN, m.naoEntreguesN], backgroundColor:[CORES.green, CORES.navy], borderWidth:1}]},
+  const sitN = SIT_ORD.map(s => m.compra.filter(r => r.situacao === s).length);
+  novoChart("chSit", {type:"bar",
+    data:{labels:SIT_ORD, datasets:[{label:"Demandas de compra", data:sitN, backgroundColor:SIT_ORD.map(s => SIT_COR[s])}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
+      onClick:(e,els) => { if(els.length) filtrarDemandas({sit:SIT_ORD[els[0].index]}); }}});
+
+  novoChart("chFluxo", {type:"doughnut",
+    data:{labels:["Entregues","Não entregues"], datasets:[{data:[m.entreguesN, m.naoEntreguesN], backgroundColor:[CORES.green, CORES.navy], borderWidth:1}]},
     options:{maintainAspectRatio:false, cutout:"55%", plugins:{legend:{position:"right"}}}});
 
-  const porF = FUNC.map(f=>{
-    const arr = m.emMaosArr.filter(r=>r.resp===f);
-    return {u:arr.filter(r=>r.prio==="urgente").length, p:arr.filter(r=>r.prio==="prioritario").length, n:arr.filter(r=>r.prio==="normal").length};
-  });
-  charts.c = new Chart($("chCarga"), {type:"bar",
+  const porF = FUNC.map(f => { const arr = m.emMaosArr.filter(r=>r.resp===f);
+    return {u:arr.filter(r=>r.prio==="urgente").length, p:arr.filter(r=>r.prio==="prioritario").length, n:arr.filter(r=>r.prio==="normal").length}; });
+  novoChart("chCarga", {type:"bar",
     data:{labels:FUNC, datasets:[
       {label:"Urgente", data:porF.map(x=>x.u), backgroundColor:CORES.red, stack:"s"},
       {label:"Prioritário", data:porF.map(x=>x.p), backgroundColor:CORES.gold, stack:"s"},
       {label:"Normal", data:porF.map(x=>x.n), backgroundColor:CORES.blue, stack:"s"}]},
-    options:{maintainAspectRatio:false, scales:{x:{stacked:true},y:{stacked:true,ticks:{precision:0}}}, plugins:{legend:{position:"bottom"}}}});
+    options:{maintainAspectRatio:false, scales:{x:{stacked:true},y:{stacked:true,ticks:{precision:0}}}, plugins:{legend:{position:"bottom"}},
+      onClick:(e,els) => { if(els.length) filtrarDemandas({resp:FUNC[els[0].index]}); }}});
 
   const porMes = {};
-  m.rows.filter(r=>r.tipo==="Compra").forEach(r=>{ const d=r.envio1D||r.encamD; if(d){ const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); porMes[k]=(porMes[k]||0)+1; } });
+  m.compra.forEach(r => { const d = r.envio1D||r.encamD; if(d){ const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); porMes[k]=(porMes[k]||0)+1; } });
   const meses = Object.keys(porMes).sort();
-  charts.m = new Chart($("chMes"), {type:"bar",
-    data:{labels:meses.map(k=>k.slice(5,7)+"/"+k.slice(0,4)), datasets:[{label:"Cadastradas", data:meses.map(k=>porMes[k]), backgroundColor:CORES.navy}]},
+  novoChart("chMes", {type:"bar",
+    data:{labels:meses.map(k=>k.slice(5,7)+"/"+k.slice(0,4)), datasets:[{label:"Encaminhadas", data:meses.map(k=>porMes[k]), backgroundColor:CORES.navy}]},
     options:{maintainAspectRatio:false, scales:{y:{ticks:{precision:0}}}, plugins:{legend:{display:false}}}});
 
   const MODS_GRAF = ["Pregão","Dispensa","Inexigibilidade","Concorrência"];
   // demandas unidas numa mesma licitação (mesma modalidade E mesmo nº de processo) contam uma única vez
   const vistosMod = {}; const unidades = [];
-  m.rows.filter(r=>r.tipo==="Compra" && r.mod).forEach(r=>{
-    if(r.num){
-      const k = r.mod+"|"+r.num;
+  m.compra.filter(r => r.mod).forEach(r => {
+    if(r.num){ const k = r.mod+"|"+r.num;
       if(vistosMod[k]){ vistosMod[k].fim = vistosMod[k].fim && !!r.fim; return; }
       const g = {mod:r.mod, fim: !!r.fim}; vistosMod[k]=g; unidades.push(g);
     } else unidades.push({mod:r.mod, fim: !!r.fim});
   });
-  charts.md = new Chart($("chModal"), {type:"bar",
+  novoChart("chModal", {type:"bar",
     data:{labels:MODS_GRAF, datasets:[
       {label:"Em andamento", data:MODS_GRAF.map(v=>unidades.filter(r=>r.mod===v && !r.fim).length), backgroundColor:CORES.blue, stack:"s"},
       {label:"Entregues", data:MODS_GRAF.map(v=>unidades.filter(r=>r.mod===v && r.fim).length), backgroundColor:CORES.green, stack:"s"}]},
-    options:{maintainAspectRatio:false, indexAxis:"y",
-      scales:{x:{stacked:true,ticks:{precision:0}},y:{stacked:true}},
-      plugins:{legend:{position:"bottom"}}}});
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{stacked:true,ticks:{precision:0}},y:{stacked:true}}, plugins:{legend:{position:"bottom"}}}});
 
-
-  const selR = $("fResp");
-  while(selR.options.length>3) selR.remove(3);
-  FUNC.forEach(f=>{ const o=document.createElement("option"); o.textContent=f; selR.appendChild(o); });
-
-  desenhaTabela();
+  const porArea = {}; m.compra.forEach(r => { if(r.area) porArea[r.area] = (porArea[r.area]||0)+1; });
+  const areas = Object.keys(porArea).sort((a,b) => porArea[b]-porArea[a] || a.localeCompare(b)).slice(0,10);
+  $("pnArea").style.display = areas.length ? "" : "none";
+  if(areas.length) novoChart("chArea", {type:"bar",
+    data:{labels:areas, datasets:[{label:"Demandas de compra", data:areas.map(a=>porArea[a]), backgroundColor:CORES.mid}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
+      onClick:(e,els) => { if(els.length) filtrarDemandas({area:areas[els[0].index]}); }}});
 }
+$("cards").addEventListener("click", ev => { const c = ev.target.closest("[data-ir]"); if(!c) return;
+  const l = c.querySelector(".l").textContent;
+  if(l === "Demandas analisadas") filtrarDemandas({tipo:"__todos", sit:"Analisada"});
+  else if(l === "Demandas concluídas") filtrarDemandas({tipo:"__todos", sit:"Concluída"});
+  else if(c.dataset.ir === "demandas") filtrarDemandas({});
+  else irPara(c.dataset.ir); });
 
+/* ---------- demandas ---------- */
 function desenhaTabela(){
   const resp = $("fResp").value;
   if(resp==="__maos" && $("fSit").value!=="__todas") $("fSit").value = "__todas";
-  const busca = norm($("fBusca").value), tipo = $("fTipo").value, sit = $("fSit").value, pr = $("fPrio").value;
-  let rows = rowsVivas();
+  const busca = norm($("fBusca").value), tipo = $("fTipo").value, sit = $("fSit").value, pr = $("fPrio").value, ar = $("fArea").value;
+  let rows = VIVAS.slice();
   if(tipo!=="__todos") rows = rows.filter(r=>r.tipo===tipo);
   if(sit!=="__todas") rows = rows.filter(r=>r.situacao===sit);
-  if(busca) rows = rows.filter(r=>norm(r.finalidade).includes(busca) || norm(r.requisitante).includes(busca) || norm(r.demanda).includes(busca) || norm(r.num).includes(busca));
+  if(busca) rows = rows.filter(r=>norm(r.finalidade).includes(busca) || norm(r.requisitante).includes(busca) || norm(r.demanda).includes(busca) || norm(r.num).includes(busca) || (IDX.itensTxt[r.demanda]||"").includes(busca));
   if(pr) rows = rows.filter(r=>r.prio===pr);
+  if(ar) rows = rows.filter(r=>r.area===ar);
   if(resp==="__sem") rows = rows.filter(r=>!r.resp);
   else if(resp==="__maos") rows = rows.filter(r=>r.resp && !r.fim);
   else if(resp) rows = rows.filter(r=>r.resp===resp);
@@ -256,56 +491,343 @@ function desenhaTabela(){
   $("thSit").style.display = mostraSit ? "" : "none";
   const mostraGestao = (tipo==="Compra" || tipo==="__todos");
   ["thPrio","thResp","thDesde","thMod","thNum","thStat"].forEach(id=>{ const e=$(id); if(e) e.style.display = mostraGestao ? "" : "none"; });
-  const SIT_COR = {"Para compras":"#1F3864","Em elaboração":"#9AA5B1","Concluída":"#3E7C4F","Analisada":"#2E5FA3","Em análise":"#C9A227","Cancelada":"#B23A48"};
   $("tbody").innerHTML = rows.map(r=>{
     const idadeCls = r.idade===null?"":(r.idade>90?"v":(r.idade>30?"a":""));
-    const respTag = r.fim ? '<span class="tag" style="background:#3E7C4F;color:#fff" title="Compra efetivamente realizada em '+fmtD(new Date(r.fim))+'">✓ '+r.resp+'</span>' : (r.resp ? '<span class="tag resp">'+r.resp+'</span>' : '<span class="tag fila">na fila</span>');
-    const sitTd = mostraSit ? '<td><span class="tag" style="background:'+(SIT_COR[r.situacao]||"#9AA5B1")+';color:#fff">'+r.situacao+'</span></td>' : '';
+    const respTag = r.fim ? '<span class="tag" style="background:#3E7C4F;color:#fff" title="Compra efetivamente realizada em '+fd(r.fim)+'">✓ '+esc(r.resp)+'</span>' : (r.resp ? '<span class="tag resp">'+esc(r.resp)+'</span>' : '<span class="tag fila">na fila</span>');
+    const sitTd = mostraSit ? '<td>'+tag(r.situacao, SIT_COR[r.situacao])+'</td>' : '';
     let gestTds = '';
     if(mostraGestao){
       if(r.tipo==="Compra"){
-        const STAT_COR = {"Homologado":"#3E7C4F","Encerrado":"#1F3864","Anulado":"#B23A48","Suspenso":"#C9A227"};
-        const statTd = (r.fim && r.stat)
-          ? '<td><span class="tag" style="background:'+(STAT_COR[r.stat]||"#9AA5B1")+';color:#fff">'+r.stat+'</span></td>'
-          : '<td style="color:var(--muted)">—</td>';
-        gestTds = '<td><span class="tag '+r.prio+'">'+PRIO_LBL[r.prio]+'</span></td>'+
+        const statTd = (r.fim && r.stat) ? '<td>'+tag(r.stat, STAT_COR[r.stat])+'</td>' : '<td style="color:var(--muted)">—</td>';
+        gestTds = '<td><span class="tag '+esc(r.prio)+'">'+esc(PRIO_LBL[r.prio]||r.prio)+'</span></td>'+
                   '<td>'+respTag+'</td>'+
-                  '<td>'+(r.desde?fmtD(new Date(r.desde)):"—")+'</td>'+
-                  '<td>'+(r.mod||"—")+'</td>'+
-                  '<td>'+(r.num||"—")+'</td>'+
-                  statTd;
-      } else {
-        gestTds = '<td style="color:var(--muted)">—</td>'.repeat(6);
-      }
+                  '<td>'+(r.desde?fd(r.desde):"—")+'</td>'+
+                  '<td>'+esc(r.mod||"—")+'</td>'+
+                  '<td>'+esc(r.num||"—")+'</td>'+ statTd;
+      } else gestTds = '<td style="color:var(--muted)">—</td>'.repeat(6);
     }
-    return '<tr>'+
-      '<td>'+(r.demanda||'<span style="color:var(--muted)">s/ nº</span>')+'</td>'+
-      '<td>'+r.tipo+'</td>'+
-      sitTd+
-      '<td title="'+r.finalidade.replace(/"/g,"&quot;")+'">'+r.finalidade.slice(0,90)+(r.finalidade.length>90?"…":"")+'</td>'+
-      '<td>'+(r.requisitante||"—")+'</td>'+
+    const fin = String(r.finalidade||"");
+    return '<tr'+(r.demanda?' class="clic" data-d="'+esc(r.demanda)+'"':'')+'>'+
+      '<td>'+(r.demanda?'<a href="#d='+esc(r.demanda)+'">'+esc(r.demanda)+'</a>':'<span style="color:var(--muted)">s/ nº</span>')+'</td>'+
+      '<td>'+esc(r.tipo)+'</td>'+ sitTd+
+      '<td title="'+esc(fin)+'">'+esc(fin.slice(0,90))+(fin.length>90?"…":"")+'</td>'+
+      '<td>'+esc(r.requisitante||"—")+'</td>'+
       '<td>'+fmtD(r.envio1D)+'</td>'+
       '<td>'+fmtD(r.encamD)+'</td>'+
       '<td class="idade-num '+idadeCls+'">'+(r.idade===null?"—":r.idade)+'</td>'+
-      gestTds+
-    '</tr>';
+      gestTds+'</tr>';
   }).join("");
+  $("legDem").textContent = "Clique numa demanda para ver itens, compra, contratação, fornecedor, PCA e histórico.";
 }
-["fBusca","fTipo","fSit","fPrio","fResp"].forEach(id=>$(id).addEventListener("input", desenhaTabela));
+["fBusca","fTipo","fSit","fPrio","fResp","fArea"].forEach(id=>$(id).addEventListener("input", desenhaTabela));
+function cliqueLinha(tb, prefixo){ $(tb).addEventListener("click", ev => { if(ev.target.closest("a")) return; const tr = ev.target.closest("tr[data-d]"); if(tr) location.hash = prefixo + tr.dataset.d; }); }
+cliqueLinha("tbody", "#d=");
 
-fetch("dados.json", {cache:"no-store"})
-  .then(r=>{ if(!r.ok) throw new Error("http"); return r.json(); })
-  .then(j=>{
-    DADOS=j;
-    try{ render(); }
-    catch(e){
-      console.error("Erro ao exibir o painel:", e);
-      $("metaImport").textContent="";
-      $("erro").innerHTML="<b>Os dados foram carregados, mas houve um erro ao montar o painel.</b><br>Recarregue a página; se persistir, comunique o editor (versão do index desatualizada).";
-      $("erro").style.display="block";
-    }
-  })
-  .catch(()=>{ $("metaImport").textContent=""; $("erro").style.display="block"; });
+/* ---------- compras e contratações ---------- */
+function desenhaCompras(){
+  if(!V2) return;
+  const docs = DADOS.docs, cs = DADOS.compras||{}, nt = DADOS.notificacoes.filter(n => n.sit !== "Cancelado");
+  $("cardsCompras").innerHTML = [
+    {k:int(docs.length), l:"Documentos de compra", def:"Documentos de compra do ano no Sistema Administrativo, em qualquer situação."},
+    {k:int(cs.empenhadas), l:"Empenhados", s:brl(cs.valorEfetivado), def:"Documentos de compra empenhados e soma do valor efetivado."},
+    {k:int(nt.length), l:"Notificações de fornecimento", s:brl(nt.reduce((a,n)=>a+n.valor,0)), def:"Notificações de fornecimento emitidas e não canceladas."},
+    {k:int(new Set(nt.map(n=>n.forn)).size), l:"Fornecedores notificados", def:"Fornecedores distintos com notificação de fornecimento não cancelada."},
+    {k:int(DADOS.pncp.length), l:"Contratações no PNCP", def:"Contratações da UASG 102135 divulgadas no PNCP."}].map(cardHTML).join("");
+
+  const porSit = {}; docs.forEach(d => { porSit[d.situacao] = (porSit[d.situacao]||0)+1; });
+  const sits = Object.keys(porSit).sort((a,b) => porSit[b]-porSit[a]);
+  novoChart("chDocSit", {type:"bar",
+    data:{labels:sits, datasets:[{label:"Documentos de compra", data:sits.map(s=>porSit[s]), backgroundColor:sits.map(s=>DOC_COR[s]||CORES.grey)}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
+      onClick:(e,els) => { if(els.length){ $("cSit").value = sits[els[0].index]; tabelaCompras(); } }}});
+  const porMod = {}; docs.filter(d => EMPENHADO(d.situacao)).forEach(d => { const k = modCurta(d.mod); porMod[k] = (porMod[k]||0)+d.efetivado; });
+  const mods = Object.keys(porMod).sort((a,b) => porMod[b]-porMod[a]);
+  novoChart("chDocMod", {type:"bar",
+    data:{labels:mods, datasets:[{label:"Valor empenhado", data:mods.map(k=>Math.round(porMod[k]*100)/100), backgroundColor:CORES.green}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{callback:v=>brlCurto(v)}}}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>brl(c.parsed.x)}}}}});
+
+  if($("cMod").options.length === 1){
+    opcoes($("cMod"), [...new Set(docs.map(d=>modCurta(d.mod)))].sort(), 1);
+    opcoes($("cSit"), sits, 1);
+    opcoes($("nAno"), [...new Set(DADOS.pncp.map(p=>p.ano))].sort().reverse(), 1);
+    opcoes($("nMod"), [...new Set(DADOS.pncp.map(p=>p.mod))].sort(), 1);
+  }
+  tabelaCompras(); tabelaPncp();
+}
+function tabelaCompras(){
+  const b = norm($("cBusca").value), mo = $("cMod").value, si = $("cSit").value;
+  let rows = DADOS.docs.slice();
+  if(mo) rows = rows.filter(d => modCurta(d.mod) === mo);
+  if(si) rows = rows.filter(d => d.situacao === si);
+  if(b) rows = rows.filter(d => norm(d.objeto).includes(b) || norm(d.compra).includes(b) || norm(d.processo).includes(b) || (IDX.notifDoc[d.compra]||[]).some(n => norm(n.forn).includes(b)));
+  rows.sort((a,c) => String(c.mov||c.cadastro||"").localeCompare(String(a.mov||a.cadastro||"")));
+  $("cCount").textContent = rows.length + " documento(s)";
+  $("tbCompras").innerHTML = rows.map(d => '<tr class="clic" data-d="'+esc(d.compra)+'">'+
+    '<td><a href="#c='+esc(d.compra)+'">'+esc(d.compra)+'</a></td>'+
+    '<td>'+esc(d.objeto||"—")+'</td>'+
+    '<td title="'+esc(d.mod+(d.compl?" — "+d.compl:""))+'">'+esc(modCurta(d.mod))+'</td>'+
+    '<td>'+esc(d.processo||"—")+'</td>'+
+    '<td>'+tag(d.situacao, DOC_COR[d.situacao])+'</td>'+
+    '<td class="num">'+(d.efetivado?brl(d.efetivado):"—")+'</td>'+
+    '<td class="num">'+d.demandas.length+'</td>'+
+    '<td>'+fd(d.mov)+'</td></tr>').join("");
+}
+function tabelaPncp(){
+  const b = norm($("nBusca").value), an = $("nAno").value, mo = $("nMod").value;
+  let rows = DADOS.pncp.slice();
+  if(an) rows = rows.filter(p => p.ano === an);
+  if(mo) rows = rows.filter(p => p.mod === mo);
+  if(b) rows = rows.filter(p => norm(p.objeto).includes(b) || norm(p.c).includes(b) || norm(p.processo).includes(b));
+  rows.sort((a,c) => String(c.pub||"").localeCompare(String(a.pub||"")));
+  $("nCount").textContent = rows.length + " contratação(ões)";
+  $("tbPncp").innerHTML = rows.map(p => { const o = String(p.objeto||""); return '<tr class="clic" data-d="'+esc(encodeURIComponent(p.c))+'">'+
+    '<td><a href="#n='+encodeURIComponent(p.c)+'">'+esc(p.c)+'</a></td>'+
+    '<td title="'+esc(o)+'">'+esc(o.slice(0,130))+(o.length>130?"…":"")+'</td>'+
+    '<td>'+esc(p.sit||p.sitPncp||"—")+'</td>'+
+    '<td class="num">'+(p.est?brl(p.est):"—")+'</td>'+
+    '<td class="num">'+(p.hom?brl(p.hom):"—")+'</td>'+
+    '<td>'+fd(p.pub)+'</td></tr>'; }).join("");
+}
+["cBusca","cMod","cSit"].forEach(id=>$(id).addEventListener("input", tabelaCompras));
+["nBusca","nAno","nMod"].forEach(id=>$(id).addEventListener("input", tabelaPncp));
+cliqueLinha("tbCompras", "#c="); cliqueLinha("tbPncp", "#n=");
+
+/* ---------- PCA ---------- */
+function desenhaPca(){
+  if(!V2) return;
+  const sel = $("pAno");
+  if(!sel.options.length){ const anos = [...new Set(DADOS.pca.map(p=>p.ano))].sort(); opcoes(sel, anos, 0); const atual = String(new Date().getFullYear()); sel.value = anos.includes(atual) ? atual : anos[0]; }
+  const ano = sel.value, b = norm($("pBusca").value), so = $("pSoDem").checked;
+  const doAno = DADOS.pca.filter(p => p.ano === ano);
+  const soma = k => doAno.reduce((a,p) => a + (p[k]||0), 0);
+  const comDem = doAno.filter(p => (IDX.demPca[p.id]||[]).length).length;
+  $("cardsPca").innerHTML = [
+    {k:int(doAno.length), l:"Contratações previstas", s:int(comDem)+" com demanda vinculada", def:"Linhas do PCA do ano e quantas têm demanda vinculada (exceto demandas canceladas)."},
+    {k:brlCurto(soma("total")), l:"Total previsto", s:brl(soma("total")), def:"Soma da coluna Total da contratação."},
+    {k:brlCurto(soma("dPrev")), l:"Em demanda (previsto)", s:brl(soma("dPrev")), def:"Soma da coluna Em demanda: previsto."},
+    {k:brlCurto(soma("cPrev")), l:"Em compra (previsto)", s:brl(soma("cPrev")), def:"Soma da coluna Em compra: previsto."},
+    {k:brlCurto(soma("emp")), l:"Empenhado", s:brl(soma("emp")), def:"Soma da coluna Empenho: efetivo."}].map(cardHTML).join("");
+  const av = $("pAviso");
+  if(ano === "2026"){ av.style.display = "block"; av.textContent = "O total do PCA de 2026 registrado no sistema está em revisão pela Seção de Compras. Por isso o painel mostra os valores linha a linha, como constam do Sistema Administrativo, e não calcula percentual de execução sobre o total do ano."; }
+  else av.style.display = "none";
+
+  const top = doAno.slice().sort((a,c) => c.total-a.total).slice(0,10);
+  $("pChTit").textContent = "Maiores previsões do PCA "+ano+" — previsto × empenhado";
+  novoChart("chPca", {type:"bar",
+    data:{labels:top.map(p => p.nome.length>38 ? p.nome.slice(0,36)+"…" : p.nome), datasets:[
+      {label:"Total previsto", data:top.map(p=>p.total), backgroundColor:CORES.mid},
+      {label:"Empenhado", data:top.map(p=>p.emp), backgroundColor:CORES.green}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{callback:v=>brlCurto(v)}}}, plugins:{legend:{position:"bottom"}, tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.x)}}},
+      onClick:(e,els) => { if(els.length) location.hash = "#p="+top[els[0].index].id; }}});
+
+  let rows = doAno.slice();
+  if(b) rows = rows.filter(p => norm(p.nome).includes(b) || norm(p.id).includes(b));
+  if(so) rows = rows.filter(p => (IDX.demPca[p.id]||[]).length);
+  rows.sort((a,c) => c.total-a.total);
+  $("pCount").textContent = rows.length + " linha(s)";
+  $("tbPca").innerHTML = rows.map(p => '<tr class="clic" data-d="'+esc(p.id)+'">'+
+    '<td><a href="#p='+esc(p.id)+'">'+esc(p.id)+'</a></td><td>'+esc(p.nome)+'</td>'+
+    '<td class="num">'+brl(p.total)+'</td><td class="num">'+(p.dPrev?brl(p.dPrev):"—")+'</td><td class="num">'+(p.cPrev?brl(p.cPrev):"—")+'</td>'+
+    '<td class="num">'+(p.emp?brl(p.emp):"—")+'</td><td class="num">'+brl(p.saldo)+'</td><td class="num">'+((IDX.demPca[p.id]||[]).length||"—")+'</td></tr>').join("");
+}
+["pAno","pBusca","pSoDem"].forEach(id=>$(id).addEventListener("input", desenhaPca));
+cliqueLinha("tbPca", "#p=");
+
+/* ---------- histórico ---------- */
+function desenhaHistorico(){
+  if(!V2) return;
+  const ind = DADOS.indicadores, lab = ind.map(i => i.d.slice(8,10)+"/"+i.d.slice(5,7));
+  const linha = (k, nome, cor) => ({label:nome, data:ind.map(i=>i[k]), borderColor:cor, backgroundColor:cor, tension:.2, pointRadius:0, borderWidth:2, spanGaps:false});
+  novoChart("chHistSit", {type:"line",
+    data:{labels:lab, datasets:[linha("elab","Em elaboração",SIT_COR["Em elaboração"]), linha("para","Para compras",SIT_COR["Para compras"]), linha("analise","Em análise",SIT_COR["Em análise"]), linha("analisada","Analisada",SIT_COR["Analisada"]), linha("concluida","Concluída",SIT_COR["Concluída"])]},
+    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, scales:{y:{ticks:{precision:0}}, x:{ticks:{maxTicksLimit:12}}}, plugins:{legend:{position:"bottom"}}}});
+  const e1 = linha("emp","Compras empenhadas (qtd.)",CORES.navy); e1.yAxisID = "y";
+  const e2 = linha("vEmp","Valor empenhado (R$)",CORES.green); e2.yAxisID = "y2";
+  novoChart("chHistEmp", {type:"line", data:{labels:lab, datasets:[e1,e2]},
+    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+      scales:{y:{position:"left",ticks:{precision:0}}, y2:{position:"right",grid:{drawOnChartArea:false},ticks:{callback:v=>brlCurto(v)}}, x:{ticks:{maxTicksLimit:12}}},
+      plugins:{legend:{position:"bottom"}, tooltip:{callbacks:{label:c=>c.dataset.yAxisID==="y2" ? c.dataset.label+": "+brl(c.parsed.y) : c.dataset.label+": "+c.parsed.y}}}}});
+  if($("hCampo").options.length === 1) opcoes($("hCampo"), [...new Set(DADOS.historico.map(h=>h[3]))].sort(), 1);
+  tabelaHist();
+}
+function tabelaHist(){
+  const per = +$("hPer").value, campo = $("hCampo").value, b = norm($("hBusca").value);
+  const ultima = DADOS.historico.reduce((a,h) => h[0] > a ? h[0] : a, "");
+  let rows = DADOS.historico.slice();
+  if(per && ultima){ const lim = pd(ultima); lim.setDate(lim.getDate()-per); rows = rows.filter(h => pd(h[0]) >= lim); }
+  if(campo) rows = rows.filter(h => h[3] === campo);
+  if(b) rows = rows.filter(h => norm(h[2]).includes(b) || norm(h[4]).includes(b) || norm(h[5]).includes(b));
+  rows.sort((a,c) => c[0].localeCompare(a[0]) || a[2].localeCompare(c[2]));
+  $("hCount").textContent = rows.length + " mudança(s)" + (per && ultima ? " até a leitura de "+fd(ultima) : "");
+  $("tbHist").innerHTML = rows.slice(0,400).map(h => '<tr><td>'+fd(h[0])+'</td><td>'+lkD(h[2])+'</td><td>'+esc(h[3])+'</td><td>'+esc(h[4]||"—")+'</td><td>'+esc(h[5]||"—")+'</td></tr>').join("")
+    + (rows.length > 400 ? '<tr><td colspan="5" class="mini">Mostrando as 400 mudanças mais recentes de '+rows.length+'. Use os filtros para ver as demais.</td></tr>' : '');
+}
+["hPer","hCampo","hBusca"].forEach(id=>$(id).addEventListener("input", tabelaHist));
+
+/* ---------- como ler ---------- */
+function desenhaLer(){
+  const m = medidas();
+  const porTipo = sit => { const c = {}; VIVAS.filter(r => r.situacao === sit).forEach(r => { c[r.tipo] = (c[r.tipo]||0)+1; }); return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(t => c[t]+" de "+t).join(", ") || "nenhuma"; };
+  const anos = [...new Set(DADOS.demandas.map(r => String(r.demanda||"").split("/")[1]).filter(Boolean))].sort();
+  $("lerDatas").textContent = (DADOS.base && DADOS.base.leitura ? "Última leitura dos sistemas: "+fd(DADOS.base.leitura)+". " : "") + "Publicação desta versão: "+quando(DADOS.atualizadoEm)+".";
+  const defs = [
+    ["Demandas listadas ("+int(VIVAS.length)+")", "Demandas cadastradas no Sistema Administrativo da USP"+(anos.length?" com numeração de "+anos.join(" e "):"")+", de todos os tipos, exceto as canceladas, as que ainda não foram enviadas à Seção e as que, embora encaminhadas no sistema, não constam do controle de recebimento da Seção de Compras. A base publicada tem "+int(DADOS.demandas.length)+" demandas; "+int(DADOS.demandas.length-VIVAS.length)+" ficam fora da lista por essas regras."],
+    ["Demandas de compra ("+int(m.totalCompra)+")", "Demandas listadas do tipo Compra. Adiantamentos, adesões e aditamentos aparecem na tabela, mas não entram nos gráficos de compra."],
+    ["Demandas analisadas ("+int(m.analisadas)+")", "Demandas listadas, de qualquer tipo, na situação Analisada do Sistema Administrativo. Hoje: "+porTipo("Analisada")+"."],
+    ["Demandas concluídas ("+int(m.concluidas)+")", "Demandas listadas, de qualquer tipo, na situação Concluída. Hoje: "+porTipo("Concluída")+"."],
+    ["Entregues ("+int(m.entreguesN)+") e não entregues ("+int(m.naoEntreguesN)+")", "Entregue é a demanda de compra cuja contratação foi efetivamente realizada, conforme marcação da Seção de Compras. As demais demandas de compra listadas contam como não entregues."],
+    ["Na fila ("+int(m.filaSem)+") e em mãos ("+int(m.emMaos)+")", "Na fila: demanda de compra na situação Para compras, ainda sem funcionário responsável. Em mãos: demanda de compra designada a um funcionário e ainda não entregue."],
+    ["1º Envio, Último Envio e Dias", "1º Envio é a data em que a demanda chegou à Seção pela primeira vez, pelo controle da Seção. Último Envio é a data do encaminhamento mais recente registrado no sistema. Dias são os dias corridos desde o Último Envio (ou, na falta dele, desde o 1º Envio) até hoje."],
+    ["Modalidade, Nº processo e Status final (tabela de demandas)", "Informados pela Seção de Compras para as demandas de compra em contratação. No gráfico Compras por modalidade, demandas reunidas na mesma contratação (mesma modalidade e mesmo número) contam uma única vez."]];
+  if(V2){
+    const cs = DADOS.compras||{}, nt = DADOS.notificacoes.filter(n => n.sit !== "Cancelado");
+    defs.push(["Documentos de compra ("+int(DADOS.docs.length)+")", "Documentos de compra do IGc no Sistema Administrativo da USP, em qualquer situação. A ligação entre a demanda e o documento de compra vem dos itens: cada item da demanda informa em qual documento de compra foi incluído."]);
+    defs.push(["Compras empenhadas ("+int(cs.empenhadas)+") e valor empenhado ("+brl(cs.valorEfetivado)+")", "Documentos de compra na situação Empenhado (ou Para Inspeção Final) e a soma do valor efetivado desses documentos."]);
+    defs.push(["Notificações de fornecimento ("+int(nt.length)+")", "Notificações emitidas aos fornecedores e não canceladas; o valor é a soma dessas notificações ("+brl(nt.reduce((a,n)=>a+n.valor,0))+")."]);
+    defs.push(["Contratações no PNCP ("+int(DADOS.pncp.length)+")", "Contratações da UASG 102135 (IGc) divulgadas no Portal Nacional de Contratações Públicas. A contratação é ligada ao documento de compra pelo número do processo. Valor estimado e valor homologado são os publicados no PNCP."]);
+    defs.push(["PCA — previsto × realizado", "Plano de Contratações Anual do IGc, com as colunas da tela do PCA no Sistema Administrativo: total da contratação, valores previstos em demanda e em compra, empenho efetivo e saldo. A demanda é ligada ao PCA pelo ID da futura contratação informado no cadastro da demanda; demandas canceladas não contam como vinculadas."]);
+    defs.push(["Histórico", "Cada linha é uma diferença encontrada entre uma leitura dos sistemas e a anterior. A data é a da leitura em que a mudança foi notada. De 24/07 a 27/11/2026 o histórico foi reconstituído das versões publicadas deste painel e cobre situação, modalidade, número do processo e status final."]);
+  }
+  $("lerDef").innerHTML = defs.map(d => '<dt>'+esc(d[0])+'</dt><dd>'+esc(d[1])+'</dd>').join("");
+  const fontes = (DADOS.base && DADOS.base.fontes) || [];
+  $("pnFontes").style.display = fontes.length ? "" : "none";
+  $("tbFontes").innerHTML = fontes.map(f => '<tr><td>'+esc(f.fonte)+'</td><td>'+esc(f.consulta)+'</td><td>'+esc(f.quando)+'</td><td class="num">'+int(f.linhas)+'</td></tr>').join("");
+}
+
+/* ---------- detalhe (demanda, compra, contratação, PCA) ---------- */
+const kv = (rot, val, larga) => '<div'+(larga?' class="larga"':'')+'><b>'+esc(rot)+'</b><span>'+val+'</span></div>';
+function blocoPncp(p){
+  const u = urlPncp(p.ctrl);
+  return '<div class="sub-bloco" style="border-left-color:var(--gold)"><div class="tit">'+lkN(p.c)+' &nbsp;'+tag(p.sit||p.sitPncp, p.sit==="Homologado"||p.sit==="Encerrada"?CORES.green:(p.sit==="Anulado"?CORES.red:CORES.gold))+'</div><div class="kv">'+
+    kv("Modalidade", esc(p.mod)+(p.disputa?" · "+esc(p.disputa):""))+ kv("Publicação no PNCP", fd(p.pub))+ kv("Abertura das propostas", fd(p.abre))+
+    kv("Valor estimado", p.est?brl(p.est):"—")+ kv("Valor homologado", p.hom?brl(p.hom):"—")+
+    kv("Consultar", (u?'<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">PNCP ↗</a>':"")+(u&&urlOk(p.link)?" &nbsp;·&nbsp; ":"")+(urlOk(p.link)?'<a class="lk" href="'+esc(p.link)+'" target="_blank" rel="noopener">Compras.gov.br ↗</a>':"")||"—")+
+    '</div></div>';
+}
+function tabelaNotif(l){
+  if(!l.length) return '<p class="mini">Nenhuma notificação de fornecimento emitida.</p>';
+  return '<table class="mini-t"><thead><tr><th>Notificação</th><th>Fornecedor</th><th class="num">Valor</th><th>Prazo de entrega</th><th>Emitida em</th><th>Situação</th></tr></thead><tbody>'+
+    l.map(n => '<tr><td>'+esc(n.n)+'</td><td>'+esc(n.forn)+'</td><td class="num">'+brl(n.valor)+'</td><td>'+fd(n.prazo)+'</td><td>'+fd(n.data)+'</td><td>'+esc(n.sit)+'</td></tr>').join("")+'</tbody></table>';
+}
+function tabelaItens(l, comDemanda){
+  return '<table class="mini-t"><thead><tr>'+(comDemanda?'<th>Demanda</th>':'')+'<th>Item</th><th>Descrição</th><th class="num">Qtd.</th><th>Unidade</th><th>Situação do item</th>'+(comDemanda?'':'<th>Compra</th>')+'</tr></thead><tbody>'+
+    l.map(x => '<tr>'+(comDemanda?'<td>'+lkD(x.dem)+'</td>':'')+'<td>'+esc(x.it[0])+'</td><td>'+esc(x.it[1])+'</td><td class="num">'+int(x.it[2])+'</td><td>'+esc(x.it[3])+'</td><td>'+esc(x.it[4])+'</td>'+(comDemanda?'':'<td>'+(x.it[5]?lkC(x.it[5]):"—")+'</td>')+'</tr>').join("")+'</tbody></table>';
+}
+function blocoDoc(d, semPncp){
+  const pn = semPncp ? [] : pncpDoDoc(d), nt = IDX.notifDoc[d.compra]||[];
+  return '<div class="sub-bloco"><div class="tit">Documento de compra '+lkC(d.compra)+' &nbsp;'+tag(d.situacao, DOC_COR[d.situacao])+'</div><div class="kv">'+
+    kv("Objeto", esc(d.objeto||"—"))+ kv("Modalidade", esc(modCurta(d.mod))+(d.compl?'<br><span class="mini">'+esc(d.compl)+'</span>':""))+ kv("Processo", esc(d.processo||"—"))+
+    kv("Valor efetivado", d.efetivado?brl(d.efetivado):"—")+ kv("Cadastro da compra", fd(d.cadastro))+ kv("Última movimentação", fd(d.mov))+'</div>'+
+    (pn.length ? '<div style="margin-top:10px">'+pn.map(blocoPncp).join("")+'</div>' : '')+
+    '<div style="margin-top:10px"><div class="mini" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Notificações de fornecimento</div>'+tabelaNotif(nt)+'</div></div>';
+}
+function blocoPca(p){
+  const pct = p.total > 0 ? Math.min(100, p.emp/p.total*100) : 0;
+  return '<div class="sub-bloco" style="border-left-color:var(--green)"><div class="tit">PCA '+esc(p.ano)+' · '+lkP(p.id)+' — '+esc(p.nome)+'</div><div class="kv">'+
+    kv("Total previsto", brl(p.total))+ kv("Em demanda (previsto)", brl(p.dPrev))+ kv("Em compra (previsto)", brl(p.cPrev))+ kv("Empenhado", brl(p.emp)+'<div class="barra" style="margin-top:4px" title="'+pct.toLocaleString("pt-BR",{maximumFractionDigits:1})+'% do total previsto desta linha"><i style="width:'+pct+'%"></i></div>')+ kv("Saldo", brl(p.saldo))+'</div></div>';
+}
+function detDemanda(num){
+  const r = IDX.dem[num];
+  if(!r) return {tit:"Demanda "+num, sub:"", corpo:'<p class="mini">Esta demanda não está listada no painel. Ela pode ter sido cancelada, ainda não ter sido enviada à Seção de Compras, ou pertencer a outra unidade (caso das compras por ata de registro de preços).</p>'};
+  const tl = [];
+  if(r.cadD) tl.push([r.cadD, "Cadastro da demanda no Sistema Administrativo", ""]);
+  if(r.envio1D) tl.push([r.envio1D, "1º envio à Seção de Compras", "m"]);
+  if(r.encamD) tl.push([r.encamD, "Último encaminhamento registrado no sistema", "m"]);
+  if(r.desde && r.resp) tl.push([pd(r.desde), "Designada a "+r.resp, "m"]);
+  (IDX.hist[num]||[]).forEach(h => { tl.push([pd(h[0]), h[3]==="Demanda incluída" ? "Passou a constar da leitura, na situação "+h[5] : (h[3]+": "+(h[4]||"—")+" → "+(h[5]||"—")), "", "leitura"]); });
+  r.docs.forEach(id => { const d = IDX.doc[id]; if(!d) return; if(d.cadastro) tl.push([pd(d.cadastro), "Documento de compra "+id+" aberto", "m"]);
+    (IDX.notifDoc[id]||[]).filter(n => n.sit !== "Cancelado").forEach(n => tl.push([pd(n.data), "Notificação de fornecimento "+n.n+" emitida a "+n.forn, "ok"])); });
+  if(r.fim) tl.push([pd(r.fim), "Entrega registrada pela Seção de Compras (compra realizada)", "ok"]);
+  tl.sort((a,b) => a[0]-b[0]);
+  const itens = ((DADOS.itens||{})[num]||[]).map(it => ({it}));
+  const docs = r.docs.map(id => IDX.doc[id]).filter(Boolean);
+  const pca = r.pca ? IDX.pca[r.pca] : null;
+  let c = '<h4>Dados da demanda</h4><div class="kv">'+
+    kv("Finalidade", esc(r.finalidade||"—"), true)+
+    kv("Requisitante", esc(r.requisitante||"—"))+ (r.area?kv("Área requisitante", esc(r.area)):"")+ kv("Cadastro", fmtD(r.cadD))+
+    kv("1º envio à Seção", fmtD(r.envio1D))+ kv("Último envio", fmtD(r.encamD))+ kv("Dias desde o envio", r.idade===null?"—":r.idade);
+  if(r.tipo==="Compra") c += kv("Prioridade", '<span class="tag '+esc(r.prio)+'">'+esc(PRIO_LBL[r.prio]||r.prio)+'</span>')+
+    kv("Responsável na Seção", r.resp ? esc(r.resp)+(r.fim?"":(r.desde?" · desde "+fd(r.desde):"")) : "Na fila, aguardando distribuição")+
+    (r.fim?kv("Entrega registrada em", fd(r.fim)):"")+
+    ((r.mod||r.num||r.stat)?kv("Contratação informada pela Seção", esc([r.mod, r.num, r.stat].filter(Boolean).join(" · "))):"");
+  if(typeof r.devolvida !== "undefined" && r.devolvida) c += kv("Devolvida", "Sim (consta como devolvida no Sistema Administrativo)");
+  c += '</div>';
+  c += '<h4>Linha do tempo</h4>'+(tl.length ? '<ul class="tl">'+tl.map(e => '<li class="'+e[2]+'"><time>'+fmtD(e[0])+'</time>'+esc(e[1])+(e[3]?' <span class="mini">(notado na leitura desse dia)</span>':'')+'</li>').join("")+'</ul>' : '<p class="mini">Sem registros.</p>');
+  if(V2){
+    c += '<h4>Itens ('+itens.length+')</h4>'+(itens.length ? tabelaItens(itens, false) : '<p class="mini">Nenhum item registrado para esta demanda na leitura.</p>');
+    c += '<h4>Compra e contratação</h4>'+(docs.length ? docs.map(d => blocoDoc(d)).join("") : '<p class="mini">Ainda não há documento de compra aberto para esta demanda.</p>');
+    c += '<h4>Plano de Contratações Anual</h4>'+(pca ? blocoPca(pca) : '<p class="mini">'+(r.pca ? "A demanda indica o ID "+esc(r.pca)+", que não consta do PCA lido." : "A demanda não informa o ID da futura contratação do PCA.")+'</p>');
+  }
+  return {tit:"Demanda "+num, sub:esc(r.tipo)+" &nbsp;"+tag(r.situacao, SIT_COR[r.situacao])+(r.fim?" &nbsp;"+tag("Entregue", CORES.green):""), corpo:c};
+}
+function detCompra(id){
+  const d = IDX.doc[id]; if(!d) return {tit:"Compra "+id, sub:"", corpo:'<p class="mini">Documento de compra não encontrado nesta leitura.</p>'};
+  const itens = []; d.demandas.forEach(dem => ((DADOS.itens||{})[dem]||[]).filter(it => it[5] === id).forEach(it => itens.push({dem, it})));
+  const c = blocoDoc(d)+
+    '<h4>Demandas atendidas ('+d.demandas.length+')</h4>'+(d.demandas.length ? '<table class="mini-t"><thead><tr><th>Demanda</th><th>Finalidade</th><th>Requisitante</th><th>Situação</th></tr></thead><tbody>'+
+      d.demandas.map(n => { const r = IDX.dem[n]; return '<tr><td>'+lkD(n)+'</td><td>'+(r?esc(String(r.finalidade).slice(0,140)):'<span class="mini">não listada neste painel</span>')+'</td><td>'+(r?esc(r.requisitante):"—")+'</td><td>'+(r?tag(r.situacao, SIT_COR[r.situacao]):"—")+'</td></tr>'; }).join("")+'</tbody></table>' : '<p class="mini">Nenhuma demanda vinculada pelos itens.</p>')+
+    '<h4>Itens da compra ('+itens.length+')</h4>'+(itens.length ? tabelaItens(itens, true) : '<p class="mini">Sem itens registrados.</p>');
+  return {tit:"Compra "+id, sub:esc(d.objeto||""), corpo:c};
+}
+function detPncp(cod){
+  const p = IDX.pncp[cod]; if(!p) return {tit:cod, sub:"", corpo:'<p class="mini">Contratação não encontrada nesta leitura.</p>'};
+  const docs = DADOS.docs.filter(d => (d.processo && d.processo === p.processo) || (d.vinc||[]).includes(p.c));
+  const c = '<div class="kv">'+kv("Objeto", esc(p.objeto||"—"), true)+kv("Processo", esc(p.processo||"—"))+kv("Amparo legal", esc(p.amparo||"—"))+kv("Registro de preços", p.srp?"Sim":"Não")+kv("Nº de controle PNCP", esc(p.ctrl||"—"))+kv("Encerramento das propostas", fd(p.fecha))+'</div>'+
+    '<div style="margin-top:12px">'+blocoPncp(p)+'</div>'+
+    '<h4>Documentos de compra do mesmo processo ('+docs.length+')</h4>'+(docs.length ? docs.map(d => blocoDoc(d, true)).join("") : '<p class="mini">Nenhum documento de compra lido tem este número de processo.</p>');
+  return {tit:p.c, sub:esc(p.mod), corpo:c};
+}
+function detPca(id){
+  const p = IDX.pca[id]; if(!p) return {tit:"PCA "+id, sub:"", corpo:'<p class="mini">Linha do PCA não encontrada nesta leitura.</p>'};
+  const dems = IDX.demPca[id]||[];
+  const c = blocoPca(p)+'<h4>Demandas vinculadas ('+dems.length+')</h4>'+(dems.length ? '<table class="mini-t"><thead><tr><th>Demanda</th><th>Tipo</th><th>Finalidade</th><th>Situação</th><th>Compra</th></tr></thead><tbody>'+
+    dems.map(n => { const r = IDX.dem[n]; return '<tr><td>'+lkD(n)+'</td><td>'+(r?esc(r.tipo):"—")+'</td><td>'+(r?esc(String(r.finalidade).slice(0,140)):'<span class="mini">não listada neste painel</span>')+'</td><td>'+(r?tag(r.situacao, SIT_COR[r.situacao]):"—")+'</td><td>'+(r&&r.docs.length?r.docs.map(lkC).join(", "):"—")+'</td></tr>'; }).join("")+'</tbody></table>' : '<p class="mini">Nenhuma demanda vinculada a esta linha do PCA até a última leitura.</p>');
+  return {tit:"PCA "+p.ano+" · "+id, sub:esc(p.nome), corpo:c};
+}
+let focoAntes = null;
+function rota(){
+  let h = location.hash.slice(1); try{ h = decodeURIComponent(h); }catch(e){}
+  const m = h.match(/^([dcnp])=(.+)$/);
+  const ov = $("ov");
+  if(!m || !DADOS){ if(ov.classList.contains("on")){ ov.classList.remove("on"); ov.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; if(focoAntes && focoAntes.focus) focoAntes.focus(); } return; }
+  const det = {d:detDemanda, c:detCompra, n:detPncp, p:detPca}[m[1]](m[2]);
+  $("dlgTit").textContent = det.tit; $("dlgSub").innerHTML = det.sub; $("dlgBody").innerHTML = det.corpo;
+  if(!ov.classList.contains("on")) focoAntes = document.activeElement;
+  ov.classList.add("on"); ov.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; ov.scrollTop = 0; $("dlgFechar").focus();
+}
+function fechar(){ if(location.hash){ history.pushState("", document.title, location.pathname + location.search); rota(); } }
+window.addEventListener("hashchange", rota);
+$("dlgFechar").addEventListener("click", fechar);
+$("ov").addEventListener("click", ev => { if(ev.target === $("ov")) fechar(); });
+document.addEventListener("keydown", ev => { if(ev.key === "Escape" && $("ov").classList.contains("on")) fechar(); });
+$("dlgLink").addEventListener("click", async () => { const b = $("dlgLink"); try{ await navigator.clipboard.writeText(location.href); b.textContent = "Link copiado ✓"; }catch(e){ b.textContent = "Copie da barra de endereço"; } setTimeout(() => { b.textContent = "Copiar link"; }, 2000); });
+
+/* ---------- carga ---------- */
+function iniciar(j){
+  DADOS = j; V2 = !!(j.docs && j.itens && j.pca && j.historico && j.indicadores && j.pncp && j.notificacoes);
+  VIVAS = calcVivas(); indexar();
+  $("abas").style.display = "flex"; $("sec-geral").style.display = "";
+  document.querySelectorAll("nav.abas button[data-v2]").forEach(b => { b.style.display = V2 ? "" : "none"; });
+  const leitura = j.base && j.base.leitura ? "Dados lidos dos sistemas em " + fd(j.base.leitura) + " · " : "";
+  $("metaImport").innerHTML = esc(leitura + "publicado em " + quando(j.atualizadoEm) + " · " + VIVAS.length + " demandas listadas") + ' · <a href="#" id="lkLer">como ler este painel</a>';
+  $("lkLer").addEventListener("click", ev => { ev.preventDefault(); irPara("ler"); });
+  const selR = $("fResp"); opcoes(selR, FUNC, 3);
+  const areas = [...new Set(VIVAS.map(r => r.area).filter(Boolean))].sort();
+  if(areas.length){ $("fArea").style.display = ""; opcoes($("fArea"), areas, 1); }
+  desenhaGeral();
+  rota();
+}
+function falha(e){
+  console.error("Erro ao exibir o painel:", e);
+  $("metaImport").textContent = "";
+  $("erro").innerHTML = "<b>Os dados foram carregados, mas houve um erro ao montar o painel.</b><br>Recarregue a página; se persistir, comunique o editor (versão do index desatualizada).";
+  $("erro").style.display = "block";
+}
+if(window.__DADOS__){ try{ iniciar(window.__DADOS__); }catch(e){ falha(e); } }
+else fetch("dados.json", {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error("http"); return r.json(); })
+  .then(j => { try{ iniciar(j); }catch(e){ falha(e); } })
+  .catch(() => { $("metaImport").textContent = ""; $("erro").style.display = "block"; });
 })();
 </script>
 </body>
