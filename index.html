@@ -110,10 +110,7 @@ dl.def dd{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink)}
 <nav class="abas" role="tablist" aria-label="Seções do portal" id="abas" style="display:none">
   <button role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
   <button role="tab" data-aba="demandas" aria-selected="false">Demandas</button>
-  <button role="tab" data-aba="compras" aria-selected="false" data-v2>Compras e contratações</button>
   <button role="tab" data-aba="pca" aria-selected="false" data-v2>PCA</button>
-  <button role="tab" data-aba="historico" aria-selected="false" data-v2>Histórico</button>
-  <button role="tab" data-aba="ler" aria-selected="false">Como ler este painel</button>
 </nav>
 <main>
   <div class="meta-line">
@@ -126,16 +123,9 @@ dl.def dd{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink)}
     <div class="cards" id="cards"></div>
     <div class="grid2">
       <div class="panel"><h3>Demandas de compra por situação</h3><div class="chart-wrap"><canvas id="chSit"></canvas></div><div class="leg">Clique numa barra para ver as demandas dessa situação.</div></div>
-      <div class="panel"><h3>Entregues × não entregues (demandas de compra)</h3><div class="chart-wrap"><canvas id="chFluxo"></canvas></div><div class="leg">Entregue é a demanda cuja compra foi efetivamente realizada.</div></div>
-    </div>
-    <div class="grid2">
       <div class="panel"><h3>Demandas de Compra encaminhadas por mês</h3><div class="chart-wrap"><canvas id="chMes"></canvas></div></div>
-      <div class="panel"><h3>Carga por funcionário (demandas em mãos)</h3><div class="chart-wrap"><canvas id="chCarga"></canvas></div></div>
     </div>
-    <div class="grid2">
-      <div class="panel"><h3>Compras por modalidade</h3><div class="chart-wrap"><canvas id="chModal"></canvas></div></div>
-      <div class="panel" id="pnArea"><h3>Demandas de compra por área requisitante</h3><div class="chart-wrap"><canvas id="chArea"></canvas></div><div class="leg">As dez áreas com mais demandas. Clique numa barra para ver as demandas da área.</div></div>
-    </div>
+    <div class="panel" id="pnArea"><h3>Demandas de compra por área requisitante</h3><div class="chart-wrap"><canvas id="chArea"></canvas></div><div class="leg">As dez áreas com mais demandas. Clique numa barra para ver as demandas da área.</div></div>
   </section>
 
   <!-- ===================== DEMANDAS ===================== -->
@@ -166,46 +156,6 @@ dl.def dd{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink)}
     </div>
   </section>
 
-  <!-- ===================== COMPRAS ===================== -->
-  <section class="sec" id="sec-compras">
-    <div class="cards" id="cardsCompras"></div>
-    <div class="grid2">
-      <div class="panel"><h3>Documentos de compra por situação</h3><div class="chart-wrap"><canvas id="chDocSit"></canvas></div></div>
-      <div class="panel"><h3>Valor empenhado por modalidade</h3><div class="chart-wrap"><canvas id="chDocMod"></canvas></div><div class="leg">Soma do valor efetivado dos documentos de compra empenhados.</div></div>
-    </div>
-    <div class="panel">
-      <h3>Documentos de compra</h3>
-      <div class="filtros">
-        <input type="text" id="cBusca" placeholder="Buscar por objeto, nº da compra, processo ou fornecedor…" style="min-width:280px" aria-label="Buscar compras">
-        <select id="cMod" aria-label="Modalidade"><option value="">Modalidade: todas</option></select>
-        <select id="cSit" aria-label="Situação"><option value="">Situação: todas</option></select>
-        <span id="cCount" style="color:var(--muted);font-size:12px"></span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th style="width:96px">Compra</th><th>Objeto</th><th style="width:150px">Modalidade</th><th style="width:150px">Processo</th><th style="width:130px">Situação</th><th class="num" style="width:120px">Valor efetivado</th><th class="num" style="width:76px">Demandas</th><th style="width:92px">Últ. movim.</th></tr></thead>
-          <tbody id="tbCompras"></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Contratações divulgadas no PNCP</h3>
-      <div class="filtros">
-        <input type="text" id="nBusca" placeholder="Buscar por objeto, nº da contratação ou processo…" style="min-width:280px" aria-label="Buscar contratações">
-        <select id="nAno" aria-label="Ano"><option value="">Ano: todos</option></select>
-        <select id="nMod" aria-label="Modalidade"><option value="">Modalidade: todas</option></select>
-        <span id="nCount" style="color:var(--muted);font-size:12px"></span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th style="width:210px">Contratação</th><th>Objeto</th><th style="width:120px">Situação</th><th class="num" style="width:120px">Valor estimado</th><th class="num" style="width:120px">Valor homologado</th><th style="width:92px">Publicação</th></tr></thead>
-          <tbody id="tbPncp"></tbody>
-        </table>
-      </div>
-      <div class="leg">Dados do Portal Nacional de Contratações Públicas (UASG 102135). O ano é o do número da contratação no Compras.gov.br.</div>
-    </div>
-  </section>
-
   <!-- ===================== PCA ===================== -->
   <section class="sec" id="sec-pca">
     <div class="filtros" style="margin-top:0">
@@ -226,51 +176,6 @@ dl.def dd{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink)}
         </table>
       </div>
       <div class="leg">Colunas transcritas da tela do PCA no Sistema Administrativo da USP: "Em demanda" e "Em compra" são os valores previstos; "Empenhado" é o empenho efetivo. Clique numa linha para ver as demandas vinculadas.</div>
-    </div>
-  </section>
-
-  <!-- ===================== HISTÓRICO ===================== -->
-  <section class="sec" id="sec-historico">
-    <div class="grid2">
-      <div class="panel"><h3>Demandas por situação ao longo do tempo</h3><div class="chart-wrap" style="height:260px"><canvas id="chHistSit"></canvas></div><div class="leg">Todas as demandas cadastradas no ano, de todos os tipos, pela situação no Sistema Administrativo em cada leitura.</div></div>
-      <div class="panel"><h3>Compras empenhadas ao longo do tempo</h3><div class="chart-wrap" style="height:260px"><canvas id="chHistEmp"></canvas></div><div class="leg">Quantidade de documentos de compra empenhados e soma do valor efetivado, nas leituras em que o dado foi registrado.</div></div>
-    </div>
-    <div class="panel">
-      <h3>Mudanças registradas</h3>
-      <div class="filtros">
-        <select id="hPer" aria-label="Período"><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option><option value="90">Últimos 90 dias</option><option value="0">Todo o histórico</option></select>
-        <select id="hCampo" aria-label="Tipo de mudança"><option value="">Mudança: todas</option></select>
-        <input type="text" id="hBusca" placeholder="Buscar por nº da demanda ou valor…" style="min-width:230px" aria-label="Buscar no histórico">
-        <span id="hCount" style="color:var(--muted);font-size:12px"></span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th style="width:110px">Leitura</th><th style="width:110px">Demanda</th><th style="width:170px">O que mudou</th><th>De</th><th>Para</th></tr></thead>
-          <tbody id="tbHist"></tbody>
-        </table>
-      </div>
-      <div class="leg">A data é a da leitura em que a mudança foi notada, não a do fato; a mudança ocorreu entre a leitura anterior e essa data. De 24/07 a 27/11/2026 o histórico foi reconstituído das versões publicadas deste painel.</div>
-    </div>
-  </section>
-
-  <!-- ===================== COMO LER ===================== -->
-  <section class="sec" id="sec-ler">
-    <div class="panel texto">
-      <h3>O que é este painel</h3>
-      <p>O portal mostra a situação das demandas de compra do Instituto de Geociências: o que entrou, em que etapa está, com quem está e o que já foi contratado. Os dados são lidos uma vez por dia do Sistema Administrativo da USP, do Compras.gov.br e do Portal Nacional de Contratações Públicas (PNCP) e publicados pela Seção de Compras. O painel é informativo e não substitui os registros oficiais desses sistemas nem o processo no SEI.</p>
-      <p id="lerDatas"></p>
-    </div>
-    <div class="panel">
-      <h3>O que significa cada número</h3>
-      <dl class="def" id="lerDef"></dl>
-    </div>
-    <div class="panel" id="pnFontes">
-      <h3>De onde vêm os dados</h3>
-      <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th style="width:230px">Fonte</th><th>O que foi lido</th><th style="width:300px">Quando</th><th class="num" style="width:80px">Linhas</th></tr></thead><tbody id="tbFontes"></tbody></table></div>
-    </div>
-    <div class="panel texto">
-      <h3>O que não é publicado</h3>
-      <p>Por proteção de dados pessoais e do sigilo das propostas, ficam fora do portal: o número USP dos requisitantes e de outras pessoas, o texto complementar que o requisitante escreve em cada item, as observações internas da Seção, os valores estimados de itens e de compras que ainda não foram divulgadas no PNCP e as contratações ainda em preparação no Compras.gov.br. O requisitante aparece apenas com os dois primeiros nomes.</p>
     </div>
   </section>
 
@@ -388,7 +293,7 @@ function pncpDoDoc(d){ const l = (d.processo && IDX.pncpProc[d.processo]) ? IDX.
 function irPara(aba){
   document.querySelectorAll("nav.abas button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba ? "true" : "false"));
   document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === "sec-"+aba));
-  const f = {geral:desenhaGeral, demandas:desenhaTabela, compras:desenhaCompras, pca:desenhaPca, historico:desenhaHistorico, ler:desenhaLer}[aba];
+  const f = {geral:desenhaGeral, demandas:desenhaTabela, pca:desenhaPca}[aba];
   if(f) f();
   window.scrollTo(0, 0);
 }
@@ -399,16 +304,10 @@ function filtrarDemandas(f){ $("fBusca").value = f.busca||""; $("fTipo").value =
 function cardHTML(c){ const el = c.ir ? "button" : "div"; return '<'+el+' class="card"'+(c.ir?' type="button" data-ir="'+c.ir+'"':'')+' title="'+esc(c.def||"")+'"><div class="k">'+c.k+'</div><div class="l">'+esc(c.l)+'</div>'+(c.s?'<div class="s">'+esc(c.s)+'</div>':'')+'</'+el+'>'; }
 function desenhaGeral(){
   const m = medidas();
-  const cs = DADOS.compras, nt = (DADOS.notificacoes||[]).filter(n => n.sit !== "Cancelado");
   const cards = [
-    {k:int(m.totalCompra), l:"Demandas de compra", s:int(m.entreguesN)+" entregues · "+int(m.naoEntreguesN)+" em aberto", ir:"demandas", def:"Demandas do tipo Compra listadas no painel."},
-    {k:int(m.analisadas), l:"Demandas analisadas", ir:"demandas", def:"Demandas listadas na situação Analisada."},
-    {k:int(m.concluidas), l:"Demandas concluídas", ir:"demandas", def:"Demandas listadas na situação Concluída."}];
-  if(cs) cards.push({k:int(cs.empenhadas), l:"Compras empenhadas", s:brl(cs.valorEfetivado), ir:V2?"compras":"", def:"Documentos de compra empenhados e soma do valor efetivado."});
-  if(V2){
-    cards.push({k:int(nt.length), l:"Notificações de fornecimento", s:brl(nt.reduce((a,n)=>a+n.valor,0)), ir:"compras", def:"Notificações de fornecimento emitidas e não canceladas, com a soma dos valores."});
-    cards.push({k:int(DADOS.pncp.length), l:"Contratações no PNCP", ir:"compras", def:"Contratações da UASG 102135 divulgadas no Portal Nacional de Contratações Públicas."});
-  }
+    {k:int(m.totalCompra), l:"Demandas de compra", ir:"demandas", def:"Demandas do tipo Compra listadas no painel: as recebidas pela Seção de Compras e não canceladas."},
+    {k:int(m.entreguesN), l:"Entregues", def:"Demandas de compra cuja contratação foi efetivamente realizada, conforme marcação da Seção de Compras."},
+    {k:int(m.naoEntreguesN), l:"Em aberto", def:"Demandas de compra listadas e ainda não entregues."}];
   $("cards").innerHTML = cards.map(cardHTML).join("");
 
   Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
@@ -420,41 +319,12 @@ function desenhaGeral(){
     options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
       onClick:(e,els) => { if(els.length) filtrarDemandas({sit:SIT_ORD[els[0].index]}); }}});
 
-  novoChart("chFluxo", {type:"doughnut",
-    data:{labels:["Entregues","Não entregues"], datasets:[{data:[m.entreguesN, m.naoEntreguesN], backgroundColor:[CORES.green, CORES.navy], borderWidth:1}]},
-    options:{maintainAspectRatio:false, cutout:"55%", plugins:{legend:{position:"right"}}}});
-
-  const porF = FUNC.map(f => { const arr = m.emMaosArr.filter(r=>r.resp===f);
-    return {u:arr.filter(r=>r.prio==="urgente").length, p:arr.filter(r=>r.prio==="prioritario").length, n:arr.filter(r=>r.prio==="normal").length}; });
-  novoChart("chCarga", {type:"bar",
-    data:{labels:FUNC, datasets:[
-      {label:"Urgente", data:porF.map(x=>x.u), backgroundColor:CORES.red, stack:"s"},
-      {label:"Prioritário", data:porF.map(x=>x.p), backgroundColor:CORES.gold, stack:"s"},
-      {label:"Normal", data:porF.map(x=>x.n), backgroundColor:CORES.blue, stack:"s"}]},
-    options:{maintainAspectRatio:false, scales:{x:{stacked:true},y:{stacked:true,ticks:{precision:0}}}, plugins:{legend:{position:"bottom"}},
-      onClick:(e,els) => { if(els.length) filtrarDemandas({resp:FUNC[els[0].index]}); }}});
-
   const porMes = {};
   m.compra.forEach(r => { const d = r.envio1D||r.encamD; if(d){ const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); porMes[k]=(porMes[k]||0)+1; } });
   const meses = Object.keys(porMes).sort();
   novoChart("chMes", {type:"bar",
     data:{labels:meses.map(k=>k.slice(5,7)+"/"+k.slice(0,4)), datasets:[{label:"Encaminhadas", data:meses.map(k=>porMes[k]), backgroundColor:CORES.navy}]},
     options:{maintainAspectRatio:false, scales:{y:{ticks:{precision:0}}}, plugins:{legend:{display:false}}}});
-
-  const MODS_GRAF = ["Pregão","Dispensa","Inexigibilidade","Concorrência"];
-  // demandas unidas numa mesma licitação (mesma modalidade E mesmo nº de processo) contam uma única vez
-  const vistosMod = {}; const unidades = [];
-  m.compra.filter(r => r.mod).forEach(r => {
-    if(r.num){ const k = r.mod+"|"+r.num;
-      if(vistosMod[k]){ vistosMod[k].fim = vistosMod[k].fim && !!r.fim; return; }
-      const g = {mod:r.mod, fim: !!r.fim}; vistosMod[k]=g; unidades.push(g);
-    } else unidades.push({mod:r.mod, fim: !!r.fim});
-  });
-  novoChart("chModal", {type:"bar",
-    data:{labels:MODS_GRAF, datasets:[
-      {label:"Em andamento", data:MODS_GRAF.map(v=>unidades.filter(r=>r.mod===v && !r.fim).length), backgroundColor:CORES.blue, stack:"s"},
-      {label:"Entregues", data:MODS_GRAF.map(v=>unidades.filter(r=>r.mod===v && r.fim).length), backgroundColor:CORES.green, stack:"s"}]},
-    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{stacked:true,ticks:{precision:0}},y:{stacked:true}}, plugins:{legend:{position:"bottom"}}}});
 
   const porArea = {}; m.compra.forEach(r => { if(r.area) porArea[r.area] = (porArea[r.area]||0)+1; });
   const areas = Object.keys(porArea).sort((a,b) => porArea[b]-porArea[a] || a.localeCompare(b)).slice(0,10);
@@ -464,12 +334,7 @@ function desenhaGeral(){
     options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
       onClick:(e,els) => { if(els.length) filtrarDemandas({area:areas[els[0].index]}); }}});
 }
-$("cards").addEventListener("click", ev => { const c = ev.target.closest("[data-ir]"); if(!c) return;
-  const l = c.querySelector(".l").textContent;
-  if(l === "Demandas analisadas") filtrarDemandas({tipo:"__todos", sit:"Analisada"});
-  else if(l === "Demandas concluídas") filtrarDemandas({tipo:"__todos", sit:"Concluída"});
-  else if(c.dataset.ir === "demandas") filtrarDemandas({});
-  else irPara(c.dataset.ir); });
+$("cards").addEventListener("click", ev => { const c = ev.target.closest("[data-ir]"); if(c) filtrarDemandas({}); });
 
 /* ---------- demandas ---------- */
 function desenhaTabela(){
@@ -523,75 +388,6 @@ function desenhaTabela(){
 function cliqueLinha(tb, prefixo){ $(tb).addEventListener("click", ev => { if(ev.target.closest("a")) return; const tr = ev.target.closest("tr[data-d]"); if(tr) location.hash = prefixo + tr.dataset.d; }); }
 cliqueLinha("tbody", "#d=");
 
-/* ---------- compras e contratações ---------- */
-function desenhaCompras(){
-  if(!V2) return;
-  const docs = DADOS.docs, cs = DADOS.compras||{}, nt = DADOS.notificacoes.filter(n => n.sit !== "Cancelado");
-  $("cardsCompras").innerHTML = [
-    {k:int(docs.length), l:"Documentos de compra", def:"Documentos de compra do ano no Sistema Administrativo, em qualquer situação."},
-    {k:int(cs.empenhadas), l:"Empenhados", s:brl(cs.valorEfetivado), def:"Documentos de compra empenhados e soma do valor efetivado."},
-    {k:int(nt.length), l:"Notificações de fornecimento", s:brl(nt.reduce((a,n)=>a+n.valor,0)), def:"Notificações de fornecimento emitidas e não canceladas."},
-    {k:int(new Set(nt.map(n=>n.forn)).size), l:"Fornecedores notificados", def:"Fornecedores distintos com notificação de fornecimento não cancelada."},
-    {k:int(DADOS.pncp.length), l:"Contratações no PNCP", def:"Contratações da UASG 102135 divulgadas no PNCP."}].map(cardHTML).join("");
-
-  const porSit = {}; docs.forEach(d => { porSit[d.situacao] = (porSit[d.situacao]||0)+1; });
-  const sits = Object.keys(porSit).sort((a,b) => porSit[b]-porSit[a]);
-  novoChart("chDocSit", {type:"bar",
-    data:{labels:sits, datasets:[{label:"Documentos de compra", data:sits.map(s=>porSit[s]), backgroundColor:sits.map(s=>DOC_COR[s]||CORES.grey)}]},
-    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{precision:0}}}, plugins:{legend:{display:false}},
-      onClick:(e,els) => { if(els.length){ $("cSit").value = sits[els[0].index]; tabelaCompras(); } }}});
-  const porMod = {}; docs.filter(d => EMPENHADO(d.situacao)).forEach(d => { const k = modCurta(d.mod); porMod[k] = (porMod[k]||0)+d.efetivado; });
-  const mods = Object.keys(porMod).sort((a,b) => porMod[b]-porMod[a]);
-  novoChart("chDocMod", {type:"bar",
-    data:{labels:mods, datasets:[{label:"Valor empenhado", data:mods.map(k=>Math.round(porMod[k]*100)/100), backgroundColor:CORES.green}]},
-    options:{maintainAspectRatio:false, indexAxis:"y", scales:{x:{ticks:{callback:v=>brlCurto(v)}}}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>brl(c.parsed.x)}}}}});
-
-  if($("cMod").options.length === 1){
-    opcoes($("cMod"), [...new Set(docs.map(d=>modCurta(d.mod)))].sort(), 1);
-    opcoes($("cSit"), sits, 1);
-    opcoes($("nAno"), [...new Set(DADOS.pncp.map(p=>p.ano))].sort().reverse(), 1);
-    opcoes($("nMod"), [...new Set(DADOS.pncp.map(p=>p.mod))].sort(), 1);
-  }
-  tabelaCompras(); tabelaPncp();
-}
-function tabelaCompras(){
-  const b = norm($("cBusca").value), mo = $("cMod").value, si = $("cSit").value;
-  let rows = DADOS.docs.slice();
-  if(mo) rows = rows.filter(d => modCurta(d.mod) === mo);
-  if(si) rows = rows.filter(d => d.situacao === si);
-  if(b) rows = rows.filter(d => norm(d.objeto).includes(b) || norm(d.compra).includes(b) || norm(d.processo).includes(b) || (IDX.notifDoc[d.compra]||[]).some(n => norm(n.forn).includes(b)));
-  rows.sort((a,c) => String(c.mov||c.cadastro||"").localeCompare(String(a.mov||a.cadastro||"")));
-  $("cCount").textContent = rows.length + " documento(s)";
-  $("tbCompras").innerHTML = rows.map(d => '<tr class="clic" data-d="'+esc(d.compra)+'">'+
-    '<td><a href="#c='+esc(d.compra)+'">'+esc(d.compra)+'</a></td>'+
-    '<td>'+esc(d.objeto||"—")+'</td>'+
-    '<td title="'+esc(d.mod+(d.compl?" — "+d.compl:""))+'">'+esc(modCurta(d.mod))+'</td>'+
-    '<td>'+esc(d.processo||"—")+'</td>'+
-    '<td>'+tag(d.situacao, DOC_COR[d.situacao])+'</td>'+
-    '<td class="num">'+(d.efetivado?brl(d.efetivado):"—")+'</td>'+
-    '<td class="num">'+d.demandas.length+'</td>'+
-    '<td>'+fd(d.mov)+'</td></tr>').join("");
-}
-function tabelaPncp(){
-  const b = norm($("nBusca").value), an = $("nAno").value, mo = $("nMod").value;
-  let rows = DADOS.pncp.slice();
-  if(an) rows = rows.filter(p => p.ano === an);
-  if(mo) rows = rows.filter(p => p.mod === mo);
-  if(b) rows = rows.filter(p => norm(p.objeto).includes(b) || norm(p.c).includes(b) || norm(p.processo).includes(b));
-  rows.sort((a,c) => String(c.pub||"").localeCompare(String(a.pub||"")));
-  $("nCount").textContent = rows.length + " contratação(ões)";
-  $("tbPncp").innerHTML = rows.map(p => { const o = String(p.objeto||""); return '<tr class="clic" data-d="'+esc(encodeURIComponent(p.c))+'">'+
-    '<td><a href="#n='+encodeURIComponent(p.c)+'">'+esc(p.c)+'</a></td>'+
-    '<td title="'+esc(o)+'">'+esc(o.slice(0,130))+(o.length>130?"…":"")+'</td>'+
-    '<td>'+esc(p.sit||p.sitPncp||"—")+'</td>'+
-    '<td class="num">'+(p.est?brl(p.est):"—")+'</td>'+
-    '<td class="num">'+(p.hom?brl(p.hom):"—")+'</td>'+
-    '<td>'+fd(p.pub)+'</td></tr>'; }).join("");
-}
-["cBusca","cMod","cSit"].forEach(id=>$(id).addEventListener("input", tabelaCompras));
-["nBusca","nAno","nMod"].forEach(id=>$(id).addEventListener("input", tabelaPncp));
-cliqueLinha("tbCompras", "#c="); cliqueLinha("tbPncp", "#n=");
-
 /* ---------- PCA ---------- */
 function desenhaPca(){
   if(!V2) return;
@@ -632,67 +428,6 @@ function desenhaPca(){
 }
 ["pAno","pBusca","pSoDem"].forEach(id=>$(id).addEventListener("input", desenhaPca));
 cliqueLinha("tbPca", "#p=");
-
-/* ---------- histórico ---------- */
-function desenhaHistorico(){
-  if(!V2) return;
-  const ind = DADOS.indicadores, lab = ind.map(i => i.d.slice(8,10)+"/"+i.d.slice(5,7));
-  const linha = (k, nome, cor) => ({label:nome, data:ind.map(i=>i[k]), borderColor:cor, backgroundColor:cor, tension:.2, pointRadius:0, borderWidth:2, spanGaps:false});
-  novoChart("chHistSit", {type:"line",
-    data:{labels:lab, datasets:[linha("elab","Em elaboração",SIT_COR["Em elaboração"]), linha("para","Para compras",SIT_COR["Para compras"]), linha("analise","Em análise",SIT_COR["Em análise"]), linha("analisada","Analisada",SIT_COR["Analisada"]), linha("concluida","Concluída",SIT_COR["Concluída"])]},
-    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, scales:{y:{ticks:{precision:0}}, x:{ticks:{maxTicksLimit:12}}}, plugins:{legend:{position:"bottom"}}}});
-  const e1 = linha("emp","Compras empenhadas (qtd.)",CORES.navy); e1.yAxisID = "y";
-  const e2 = linha("vEmp","Valor empenhado (R$)",CORES.green); e2.yAxisID = "y2";
-  novoChart("chHistEmp", {type:"line", data:{labels:lab, datasets:[e1,e2]},
-    options:{maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
-      scales:{y:{position:"left",ticks:{precision:0}}, y2:{position:"right",grid:{drawOnChartArea:false},ticks:{callback:v=>brlCurto(v)}}, x:{ticks:{maxTicksLimit:12}}},
-      plugins:{legend:{position:"bottom"}, tooltip:{callbacks:{label:c=>c.dataset.yAxisID==="y2" ? c.dataset.label+": "+brl(c.parsed.y) : c.dataset.label+": "+c.parsed.y}}}}});
-  if($("hCampo").options.length === 1) opcoes($("hCampo"), [...new Set(DADOS.historico.map(h=>h[3]))].sort(), 1);
-  tabelaHist();
-}
-function tabelaHist(){
-  const per = +$("hPer").value, campo = $("hCampo").value, b = norm($("hBusca").value);
-  const ultima = DADOS.historico.reduce((a,h) => h[0] > a ? h[0] : a, "");
-  let rows = DADOS.historico.slice();
-  if(per && ultima){ const lim = pd(ultima); lim.setDate(lim.getDate()-per); rows = rows.filter(h => pd(h[0]) >= lim); }
-  if(campo) rows = rows.filter(h => h[3] === campo);
-  if(b) rows = rows.filter(h => norm(h[2]).includes(b) || norm(h[4]).includes(b) || norm(h[5]).includes(b));
-  rows.sort((a,c) => c[0].localeCompare(a[0]) || a[2].localeCompare(c[2]));
-  $("hCount").textContent = rows.length + " mudança(s)" + (per && ultima ? " até a leitura de "+fd(ultima) : "");
-  $("tbHist").innerHTML = rows.slice(0,400).map(h => '<tr><td>'+fd(h[0])+'</td><td>'+lkD(h[2])+'</td><td>'+esc(h[3])+'</td><td>'+esc(h[4]||"—")+'</td><td>'+esc(h[5]||"—")+'</td></tr>').join("")
-    + (rows.length > 400 ? '<tr><td colspan="5" class="mini">Mostrando as 400 mudanças mais recentes de '+rows.length+'. Use os filtros para ver as demais.</td></tr>' : '');
-}
-["hPer","hCampo","hBusca"].forEach(id=>$(id).addEventListener("input", tabelaHist));
-
-/* ---------- como ler ---------- */
-function desenhaLer(){
-  const m = medidas();
-  const porTipo = sit => { const c = {}; VIVAS.filter(r => r.situacao === sit).forEach(r => { c[r.tipo] = (c[r.tipo]||0)+1; }); return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(t => c[t]+" de "+t).join(", ") || "nenhuma"; };
-  const anos = [...new Set(DADOS.demandas.map(r => String(r.demanda||"").split("/")[1]).filter(Boolean))].sort();
-  $("lerDatas").textContent = (DADOS.base && DADOS.base.leitura ? "Última leitura dos sistemas: "+fd(DADOS.base.leitura)+". " : "") + "Publicação desta versão: "+quando(DADOS.atualizadoEm)+".";
-  const defs = [
-    ["Demandas listadas ("+int(VIVAS.length)+")", "Demandas cadastradas no Sistema Administrativo da USP"+(anos.length?" com numeração de "+anos.join(" e "):"")+", de todos os tipos, exceto as canceladas, as que ainda não foram enviadas à Seção e as que, embora encaminhadas no sistema, não constam do controle de recebimento da Seção de Compras. A base publicada tem "+int(DADOS.demandas.length)+" demandas; "+int(DADOS.demandas.length-VIVAS.length)+" ficam fora da lista por essas regras."],
-    ["Demandas de compra ("+int(m.totalCompra)+")", "Demandas listadas do tipo Compra. Adiantamentos, adesões e aditamentos aparecem na tabela, mas não entram nos gráficos de compra."],
-    ["Demandas analisadas ("+int(m.analisadas)+")", "Demandas listadas, de qualquer tipo, na situação Analisada do Sistema Administrativo. Hoje: "+porTipo("Analisada")+"."],
-    ["Demandas concluídas ("+int(m.concluidas)+")", "Demandas listadas, de qualquer tipo, na situação Concluída. Hoje: "+porTipo("Concluída")+"."],
-    ["Entregues ("+int(m.entreguesN)+") e não entregues ("+int(m.naoEntreguesN)+")", "Entregue é a demanda de compra cuja contratação foi efetivamente realizada, conforme marcação da Seção de Compras. As demais demandas de compra listadas contam como não entregues."],
-    ["Na fila ("+int(m.filaSem)+") e em mãos ("+int(m.emMaos)+")", "Na fila: demanda de compra na situação Para compras, ainda sem funcionário responsável. Em mãos: demanda de compra designada a um funcionário e ainda não entregue."],
-    ["1º Envio, Último Envio e Dias", "1º Envio é a data em que a demanda chegou à Seção pela primeira vez, pelo controle da Seção. Último Envio é a data do encaminhamento mais recente registrado no sistema. Dias são os dias corridos desde o Último Envio (ou, na falta dele, desde o 1º Envio) até hoje."],
-    ["Modalidade, Nº processo e Status final (tabela de demandas)", "Informados pela Seção de Compras para as demandas de compra em contratação. No gráfico Compras por modalidade, demandas reunidas na mesma contratação (mesma modalidade e mesmo número) contam uma única vez."]];
-  if(V2){
-    const cs = DADOS.compras||{}, nt = DADOS.notificacoes.filter(n => n.sit !== "Cancelado");
-    defs.push(["Documentos de compra ("+int(DADOS.docs.length)+")", "Documentos de compra do IGc no Sistema Administrativo da USP, em qualquer situação. A ligação entre a demanda e o documento de compra vem dos itens: cada item da demanda informa em qual documento de compra foi incluído."]);
-    defs.push(["Compras empenhadas ("+int(cs.empenhadas)+") e valor empenhado ("+brl(cs.valorEfetivado)+")", "Documentos de compra na situação Empenhado (ou Para Inspeção Final) e a soma do valor efetivado desses documentos."]);
-    defs.push(["Notificações de fornecimento ("+int(nt.length)+")", "Notificações emitidas aos fornecedores e não canceladas; o valor é a soma dessas notificações ("+brl(nt.reduce((a,n)=>a+n.valor,0))+")."]);
-    defs.push(["Contratações no PNCP ("+int(DADOS.pncp.length)+")", "Contratações da UASG 102135 (IGc) divulgadas no Portal Nacional de Contratações Públicas. A contratação é ligada ao documento de compra pelo número do processo. Valor estimado e valor homologado são os publicados no PNCP."]);
-    defs.push(["PCA — previsto × realizado", "Plano de Contratações Anual do IGc, com as colunas da tela do PCA no Sistema Administrativo: total da contratação, valores previstos em demanda e em compra, empenho efetivo e saldo. A demanda é ligada ao PCA pelo ID da futura contratação informado no cadastro da demanda; demandas canceladas não contam como vinculadas."]);
-    defs.push(["Histórico", "Cada linha é uma diferença encontrada entre uma leitura dos sistemas e a anterior. A data é a da leitura em que a mudança foi notada. De 24/07 a 27/11/2026 o histórico foi reconstituído das versões publicadas deste painel e cobre situação, modalidade, número do processo e status final."]);
-  }
-  $("lerDef").innerHTML = defs.map(d => '<dt>'+esc(d[0])+'</dt><dd>'+esc(d[1])+'</dd>').join("");
-  const fontes = (DADOS.base && DADOS.base.fontes) || [];
-  $("pnFontes").style.display = fontes.length ? "" : "none";
-  $("tbFontes").innerHTML = fontes.map(f => '<tr><td>'+esc(f.fonte)+'</td><td>'+esc(f.consulta)+'</td><td>'+esc(f.quando)+'</td><td class="num">'+int(f.linhas)+'</td></tr>').join("");
-}
 
 /* ---------- detalhe (demanda, compra, contratação, PCA) ---------- */
 const kv = (rot, val, larga) => '<div'+(larga?' class="larga"':'')+'><b>'+esc(rot)+'</b><span>'+val+'</span></div>';
@@ -804,13 +539,12 @@ $("dlgLink").addEventListener("click", async () => { const b = $("dlgLink"); try
 
 /* ---------- carga ---------- */
 function iniciar(j){
-  DADOS = j; V2 = !!(j.docs && j.itens && j.pca && j.historico && j.indicadores && j.pncp && j.notificacoes);
+  DADOS = j; V2 = !!(j.docs && j.itens && j.pca && j.pncp && j.notificacoes);
   VIVAS = calcVivas(); indexar();
   $("abas").style.display = "flex"; $("sec-geral").style.display = "";
   document.querySelectorAll("nav.abas button[data-v2]").forEach(b => { b.style.display = V2 ? "" : "none"; });
   const leitura = j.base && j.base.leitura ? "Dados lidos dos sistemas em " + fd(j.base.leitura) + " · " : "";
-  $("metaImport").innerHTML = esc(leitura + "publicado em " + quando(j.atualizadoEm) + " · " + VIVAS.length + " demandas listadas") + ' · <a href="#" id="lkLer">como ler este painel</a>';
-  $("lkLer").addEventListener("click", ev => { ev.preventDefault(); irPara("ler"); });
+  $("metaImport").textContent = leitura + "publicado em " + quando(j.atualizadoEm) + " · " + VIVAS.length + " demandas listadas";
   const selR = $("fResp"); opcoes(selR, FUNC, 3);
   const areas = [...new Set(VIVAS.map(r => r.area).filter(Boolean))].sort();
   if(areas.length){ $("fArea").style.display = ""; opcoes($("fArea"), areas, 1); }
